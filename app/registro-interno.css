@@ -1,0 +1,163 @@
+.site.registro-interno {
+  --paper: var(--campo);
+  --shade: var(--l2);
+  --ink: var(--inchiostro);
+  --fresh: var(--fresco);
+  --pencil: var(--muto);
+  --secondary: var(--muto);
+  --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+  --rule-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+  --selected: var(--bozza);
+  --draft: var(--bozza);
+  --sinistra: var(--lato);
+  --destra: var(--sinistra);
+  --titoli: var(--titolo);
+  --testo: var(--voce);
+  --servizio: var(--sans);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--l1);
+}
+
+.registro-interno main {
+  width: 100%;
+  max-width: none;
+  flex: 1;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.registro-interno.site main > section {
+  border: 0;
+  padding: clamp(1.6rem, 4.6vw, 4.2rem) var(--destra) clamp(2rem, 4.8vw, 4.6rem)
+    var(--sinistra);
+}
+
+.registro-interno :is(h1, h2) {
+  color: var(--inchiostro);
+  font-family: var(--titoli);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.registro-interno h1 {
+  font-size: var(--corpo-pagina);
+}
+
+.registro-interno h2 {
+  font-size: clamp(32px, 3.2vw, 50px);
+}
+
+.registro-interno h3 {
+  color: var(--inchiostro);
+}
+
+.registro-interno
+  :is(select, textarea, input, .simulation-workspace, .fondo-registro) {
+  font-family: var(--servizio);
+}
+
+.site.registro-interno :is(.eyebrow, .textlink, .source-note) {
+  font: 420 var(--corpo-nota) / 1.45 var(--testo);
+}
+
+.site.registro-interno .piede > span {
+  font-size: var(--corpo-nota);
+}
+
+.registro-interno p {
+  text-wrap: pretty;
+}
+
+.site.registro-interno :is(.atlas-guide, .development-provenance) code {
+  font-size: 15px;
+}
+
+.registro-interno .section-intro {
+  font-size: inherit;
+}
+
+.registro-interno
+  :is(.development-provenance, .usage-limits, select, textarea, input) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.registro-interno
+  .release-notes
+  > :is(h2, h3, p, ol, ul, pre, .notes-list, .notes-links) {
+  max-width: 68ch;
+}
+
+.registro-interno .release-notes > h2 {
+  margin-top: clamp(1.8rem, 4vw, 3.7rem);
+  padding-top: 0.62em;
+}
+
+.registro-interno .release-notes > h2:first-child {
+  margin-top: 0;
+}
+
+.registro-interno .release-notes > h3 {
+  font: 600 var(--corpo-guida) / 1.2 var(--testo);
+}
+
+.registro-interno .development-declaration {
+  border-left-color: var(--margine-registro);
+}
+
+.registro-interno .development-provenance {
+  background: var(--shade);
+}
+
+.registro-interno.site main > .simulation-intro {
+  padding-bottom: 1.15rem;
+  border-bottom: 0;
+}
+
+.registro-interno.site main > .simulation-workspace {
+  padding-top: 0;
+  font-size: 1rem;
+}
+
+.registro-interno .simulation-intro h1 {
+  margin-top: 0;
+}
+
+.registro-interno > .fondo-registro {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 1.4rem var(--destra) 1.4rem var(--sinistra);
+  background: var(--dorso);
+  color: var(--carta);
+  font-size: 0.9rem;
+}
+
+.registro-interno .bozza-terra {
+  margin: 1rem 0;
+  color: var(--secondary);
+  font: 420 var(--corpo-guida) / 1.34 var(--testo);
+}
+
+@media (max-width: 720px) {
+  .site.registro-interno {
+    min-height: 100svh;
+    box-shadow: none;
+  }
+
+  .testata-registro nav {
+    width: 100%;
+  }
+}
+
+.registro-interno :is(main, section, h2)[id] {
+  scroll-margin-top: 24px;
+}
+.registro-interno.site main > .standalone-map {
+  padding-inline: 0;
+}

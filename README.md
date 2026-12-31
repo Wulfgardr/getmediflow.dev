@@ -1,0 +1,72 @@
+# getmediflow.dev
+
+Sito di [MediFlow](https://getmediflow.dev) in [italiano](https://getmediflow.dev/) e [inglese](https://getmediflow.dev/en). Si può compilare e servire senza installare [l’applicazione](https://github.com/Wulfgardr/mediflow), creare un database o disporre di credenziali.
+
+## Ricostruire il sito
+
+Servono Git e la versione di Node indicata in `.nvmrc`. I test nel browser usano Google Chrome installato sul sistema, con profilo temporaneo e sandbox attiva.
+
+```sh
+git clone https://github.com/Wulfgardr/getmediflow.dev.git
+cd getmediflow.dev
+nvm use
+npm ci --ignore-scripts --no-audit --no-fund
+npm run lint
+npm run build
+npm run check:dist
+npm run test:release
+npm run test:browser
+```
+
+Per lavorare sui sorgenti si usa `npm run dev`. Per provare il pacchetto finito si avvia `npm run preview`, poi da un altro terminale si esegue il controllo HTTP.
+
+```sh
+npm run verify -- http://127.0.0.1:8789 --exact
+```
+
+`release/` contiene il sito statico completo. Su un altro server occorre servire `index.html` su `/`, risolvere ogni altro percorso senza estensione con il corrispondente file HTML, preservare le query, quindi applicare le regole in `ops/headers.txt` e `ops/redirects.txt`. Per le pagine mancanti il server deve restituire lo stato 404 con `en/404.html` sotto `/en/` e `404.html` altrove.
+
+## Contenuti e prove
+
+Le sette coppie di pagine sono elencate in [ops/pages.mjs](ops/pages.mjs). In [app/schedario](app/schedario) si trovano lo schedario e la scheda. Il caso è inventato. La [provenienza delle schermate](public/scheda/provenance.json) identifica la revisione dell’applicazione e le immagini originali. Una correzione dell’interfaccia va fatta a monte. Si acquisiscono nuove immagini su dati sintetici e si verificano di nuovo prima di sostituire quelle pubbliche.
+
+La build usa le fonti e la mappa presenti nel repository. Lasciare `MEDIFLOW_SOURCE_CHECKOUT` non impostata durante la compilazione ordinaria. Per confrontare i collegamenti e i rimandi al codice con una copia locale del repository pubblico dell’applicazione si può eseguire `npm run check:source -- --checkout=/percorso/mediflow --external --report=dist/links.json` dopo la build.
+
+[ops/approved.json](ops/approved.json) conserva le impronte SHA-256 del pacchetto di partenza, dei testi e delle risorse. Per una nuova edizione si controllano le modifiche sullo schermo e si aggiornano solo le impronte dei contenuti rivisti. I test verificano anche che un collegamento interrotto, una lingua mancante o un file estraneo blocchino la pubblicazione.
+
+GitHub Actions ricostruisce il sito due volte a ogni modifica di `main` e per ogni pull request, poi confronta tutte le impronte. La configurazione Vite usa l’identificativo della build anche per la compatibilità dei componenti React. Con la versione di Vinext indicata nel file di blocco questo evita un identificativo casuale nel JavaScript. Verifica le pagine, il pacchetto e i percorsi in Chrome. Il test di accessibilità automatizzato con axe copre una parte dei criteri WCAG. Il flusso manuale [Sito MediFlow](https://github.com/Wulfgardr/getmediflow.dev/actions/workflows/site.yml) aggiunge una prova HTTP dalla rete di GitHub su `preview` o `live`. Il workflow ha accesso in sola lettura al codice e non riceve credenziali Cloudflare.
+
+## Pubblicare una revisione
+
+Il servizio Cloudflare Workers Static Assets si chiama `getmediflow-dev`. La rotta HTTP `getmediflow.dev/*` è gestita separatamente nella zona del dominio. Il file [ops/wrangler.jsonc](ops/wrangler.jsonc) contiene solo la configurazione del servizio. L’[indirizzo workers.dev](https://getmediflow-dev.leopg.workers.dev/) segue la versione attiva ed è escluso dall’indicizzazione. Per provare una modifica prima di attivarla si usa l’URL della singola versione.
+
+Partire dal commit che ha superato i controlli, con Git pulito e una sessione Wrangler autorizzata sul servizio. Compilare e verificare come sopra. Annotare la versione attiva prima di caricare la candidata.
+
+```sh
+git status --short
+node_modules/.bin/wrangler deployments list --config ops/wrangler.jsonc
+npm run versions:upload -- --tag "$(git rev-parse --short=12 HEAD)" --message "$(git rev-parse HEAD)"
+```
+
+Usare l’URL e l’identificativo restituiti dal caricamento nei comandi seguenti. `--exact` confronta anche i file generati con la build locale che si sta pubblicando.
+
+```sh
+npm run verify -- "$URL_VERSIONE" --exact
+npm run test:browser -- "$URL_VERSIONE"
+npm run versions:deploy -- "$ID_VERSIONE@100%"
+npm run verify -- https://getmediflow.dev --exact
+npm run test:browser -- https://getmediflow.dev
+```
+
+Controllare dal workflow anche `live`. Verificare che la scelta di «Telefonata» apra la scheda corrispondente e che il cambio di lingua e i collegamenti alla mappa funzionino su telefono e desktop.
+
+## Recupero
+
+Per tornare alla versione precedente del servizio usare il suo ID, ricontrollare il dominio pubblico e ripetere la verifica dal commit ripristinato.
+
+```sh
+npm run rollback -- "$ID_PRECEDENTE" --message "Ripristino della versione verificata"
+node_modules/.bin/wrangler deployments list --config ops/wrangler.jsonc
+```
+
+Per annullare il primo passaggio al servizio, finché l’origine precedente risponde ancora, in Cloudflare aprire la zona `getmediflow.dev`, verificare il nome del servizio e rimuovere soltanto la rotta `getmediflow.dev/*` collegata a `getmediflow-dev`. Controllare la risposta HTTPS dell’origine nelle due lingue. I record DNS e di posta rimangono invariati. Per riattivare il sito verificato si associa di nuovo la stessa rotta al servizio.

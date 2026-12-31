@@ -1,0 +1,60 @@
+.carta-italiana {
+  color-scheme: light;
+  --carta: #f7f0df;
+  --bordo-foglio: #e8ddc6;
+  --inchiostro: #332731;
+  --prugna: #603742;
+  --nota: #5b4b46;
+  --grafite: #61564d;
+  --fresco: #6b415c;
+  --fuoco: #6f3349;
+  --riga: #b8a587;
+  --margine-registro: #ac776f;
+  --dorso: #432d3b;
+  --titoli: Baskerville, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --testo: Georgia, 'Times New Roman', serif;
+  --servizio: system-ui, sans-serif;
+  background: var(--bordo-foglio);
+  color: var(--inchiostro);
+  font: 1.125rem/1.58 var(--testo);
+}
+
+.foglio {
+  --sinistra: clamp(2.25rem, 4.55vw, 4.1rem);
+  --destra: clamp(1.5rem, 4vw, 3.6rem);
+  width: min(92%, 80rem);
+  margin: 1.75rem auto;
+  position: relative;
+  isolation: isolate;
+  background: var(--carta);
+  box-shadow: 2px 3px 0 #d3c3a5;
+}
+
+.foglio::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 calc(var(--sinistra) - 1.35rem);
+  width: 5px;
+  border-inline: 1px solid var(--margine-registro);
+  pointer-events: none;
+}
+
+.margini {
+  padding-inline: var(--sinistra) var(--destra);
+}
+
+@media (max-width: 720px) {
+  .foglio {
+    --sinistra: clamp(1.75rem, 8.5vw, 2.65rem);
+    --destra: clamp(1.05rem, 5vw, 2.5rem);
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .foglio::before {
+    inset-inline-start: calc(var(--sinistra) - 0.95rem);
+    width: 4px;
+  }
+}

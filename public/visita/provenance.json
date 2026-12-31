@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 5,
+  "synthetic": true,
+  "sourceKind": "development-revision",
+  "sourceCommit": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "sourceFingerprint": "detached@65d0dd070a70:clean",
+  "buildId": "Nt9pz4gTQ7xGFBbzVPHBZ",
+  "capture": "Runtime Web standalone di produzione costruito dalla revisione indicata, Chrome con rete limitata al loopback. Caso inventato di e2e/fixtures/concept-patient.ts con il nome e la data di riferimento definiti in scripts/caso-sito.mjs. Nessuna inferenza.",
+  "releaseBoundary": "Development revision; the capture does not describe a published release or prove native parity, inference or clinical qualification.",
+  "pixelEdits": false,
+  "inferenceRun": false,
+  "assets": [
+    {
+      "file": "../product/scheda-nuova-voce-light.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 2,
+      "title": "Scheda con una nuova voce",
+      "view": "nuova-voce",
+      "theme": "giorno",
+      "route": "/patients/<sintetico>/modules · Nuova voce",
+      "captureMode": "production-runtime",
+      "sha256": "39020c4eec7a3802e069fad372daba0b404f4992598058e380bf59797520d305",
+      "sourceCommit": "65d0dd070a702a595f80a21235378882b40d2cf0",
+      "capturedAt": "2026-12-31T12:40:02.078Z",
+      "composition": "Browser viewport, no pixel crop."
+    },
+    {
+      "file": "../product/scheda-nuova-voce-dark.png",
+      "width": 2880,
+      "height": 1800,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 2,
+      "title": "Scheda con una nuova voce",
+      "view": "nuova-voce",
+      "theme": "grafite",
+      "route": "/patients/<sintetico>/modules · Nuova voce",
+      "captureMode": "production-runtime",
+      "sha256": "95c531e8f0ffb471d3a6d65022b60e7ae9341312f1b604f0b8b9a8b35df1dab2",
+      "sourceCommit": "65d0dd070a702a595f80a21235378882b40d2cf0",
+      "capturedAt": "2026-12-31T12:40:02.545Z",
+      "composition": "Browser viewport, no pixel crop."
+    }
+  ],
+  "developmentSource": {
+    "revision": "b6d9690d97df5172519b80747ef495f1c755fc5d",
+    "provenance": "/development/provenance.json",
+    "note": "Development page and atlas only. Screenshot sourceCommit values remain independent."
+  },
+  "derivatives": [
+    {
+      "file": "scheda-dettaglio.png",
+      "theme": "giorno",
+      "source": "../product/scheda-nuova-voce-light.png",
+      "width": 873,
+      "height": 313,
+      "sha256": "80fff89200feb3a1707840fdb5a29eb1580341abe4f37f2ee72daa03674c15b0",
+      "composition": "Ritagli rettangolari accostati su fondo del pannello campionato dalla cattura. I pixel di ciascun ritaglio sono copiati senza ridimensionamento.",
+      "crops": [
+        {
+          "sourceBounds": [
+            555,
+            369,
+            995,
+            409
+          ],
+          "destination": [
+            20,
+            20
+          ]
+        },
+        {
+          "sourceBounds": [
+            555,
+            603,
+            805,
+            653
+          ],
+          "destination": [
+            20,
+            80
+          ]
+        },
+        {
+          "sourceBounds": [
+            2517,
+            603,
+            2805,
+            653
+          ],
+          "destination": [
+            565,
+            80
+          ]
+        },
+        {
+          "sourceBounds": [
+            601,
+            809,
+            1432,
+            952
+          ],
+          "destination": [
+            26,
+            150
+          ]
+        }
+      ],
+      "alt": {
+        "it": "Nuova voce al passo 1, Scrivi. Resoconto clinico, bozza non registrata: Rivista la documentazione portata alla visita. Concordare il prossimo controllo e completare la riconciliazione delle terapie.",
+        "en": "New entry at step 1, Write. Clinical report, draft not recorded: reviewed the documents brought to the visit; agree on the next follow-up and complete the medication reconciliation."
+      }
+    },
+    {
+      "file": "scheda-dettaglio-scura.png",
+      "theme": "grafite",
+      "source": "../product/scheda-nuova-voce-dark.png",
+      "width": 873,
+      "height": 313,
+      "sha256": "551bbee89d5a4162635686f47a1fae1fc389e64744ae70271bdc4a7b3cb3d827",
+      "composition": "Ritagli rettangolari accostati su fondo del pannello campionato dalla cattura. I pixel di ciascun ritaglio sono copiati senza ridimensionamento.",
+      "crops": [
+        {
+          "sourceBounds": [
+            555,
+            369,
+            995,
+            409
+          ],
+          "destination": [
+            20,
+            20
+          ]
+        },
+        {
+          "sourceBounds": [
+            555,
+            603,
+            805,
+            653
+          ],
+          "destination": [
+            20,
+            80
+          ]
+        },
+        {
+          "sourceBounds": [
+            2517,
+            603,
+            2805,
+            653
+          ],
+          "destination": [
+            565,
+            80
+          ]
+        },
+        {
+          "sourceBounds": [
+            601,
+            809,
+            1432,
+            952
+          ],
+          "destination": [
+            26,
+            150
+          ]
+        }
+      ],
+      "alt": {
+        "it": "Nuova voce al passo 1, Scrivi. Resoconto clinico, bozza non registrata: Rivista la documentazione portata alla visita. Concordare il prossimo controllo e completare la riconciliazione delle terapie.",
+        "en": "New entry at step 1, Write. Clinical report, draft not recorded: reviewed the documents brought to the visit; agree on the next follow-up and complete the medication reconciliation."
+      }
+    }
+  ]
+}

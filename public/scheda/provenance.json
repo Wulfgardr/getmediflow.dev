@@ -1,0 +1,72 @@
+{
+  "sourceCommit": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "synthetic": true,
+  "pixelEdits": false,
+  "capturedOn": "2026-12-31",
+  "fixture": "e2e/fixtures/concept-patient.ts",
+  "fixtureHash": "7409294aa51f705cd52c682f6bed929693c19e2bae22ee660c6d20dfdbd3286e",
+  "exampleDate": "2026-12-30",
+  "displayName": "Pisano Laura",
+  "assets": {
+    "accesso-390": {
+      "sha256": "d89026375f26964c359a00af81f7b75e8a45480350bfd4e67ccac5305191dad4",
+      "width": 780,
+      "height": 1688
+    },
+    "accesso": {
+      "sha256": "501b3677aeea37a13c4b11d40d7fedf13ba63138a01e1a1e7b540000fe4517a3",
+      "width": 2880,
+      "height": 1800
+    },
+    "esami-390": {
+      "sha256": "d24c438bbdaf93596efb955e33b08529614249dc76ee6066e4bf3bd4ce600386",
+      "width": 780,
+      "height": 1688
+    },
+    "esami": {
+      "sha256": "6e5ba38d3d10fa08a09e6fb9edb9e1b23e70a9d2f1a8af5013ba2772b3bb513f",
+      "width": 2880,
+      "height": 1800
+    },
+    "problemi-390": {
+      "sha256": "0beb026c20fe853e3e3a92fbe97d5369ef37694e84c8cceca4a7a909f300777d",
+      "width": 780,
+      "height": 1688
+    },
+    "problemi": {
+      "sha256": "92322b67df83e498c5349cca6219b064e67d326835c86dbac9f75abe829473ba",
+      "width": 2880,
+      "height": 1800
+    },
+    "telefonata-390": {
+      "sha256": "b6d9df696a3d44866cf23b6dac93a95e593f53ec50963c4257d6848450e3bcc7",
+      "width": 780,
+      "height": 1688
+    },
+    "telefonata": {
+      "sha256": "21d2087655d921544e788f29980a4ba4e0bb6d5beaf0abd351a02b8bf25ff2f1",
+      "width": 2880,
+      "height": 1800
+    },
+    "terapia-390": {
+      "sha256": "a0947ba06089a4475abd68bb5db40bb42e38e2ff38e7a6b5f14ebec84ea36853",
+      "width": 780,
+      "height": 1688
+    },
+    "terapia": {
+      "sha256": "5306ac023994895f7d2e364543fdb55706995f945db3bb274dfe8e2498f244b5",
+      "width": 2880,
+      "height": 1800
+    },
+    "visita-390": {
+      "sha256": "53a66c0ce49c08a0efb74ee3c5c54269612e743b84678cc4a1b705b4a24f24a3",
+      "width": 780,
+      "height": 1688
+    },
+    "visita": {
+      "sha256": "9fd66d65c3726cfb95b20c1307c730b3a4dd135acdf0c6a41cfa5e7cde8c7f23",
+      "width": 2880,
+      "height": 1800
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "sourceCommit": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "duoSourceCommit": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "capturedOn": "2026-12-31",
+  "synthetic": true,
+  "assets": [
+    {
+      "file": "duo-aperto-scheda-dark.webp",
+      "sourceSha256": "8c579349b4215831613c255d248c2292d7113d0cb51b5df7497d1aa349a2ebe4",
+      "sha256": "d0383acc21ad8c0a083cf84e8bbcba73c5a472de2c971416d89865196d4a17d9",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-record",
+      "width": 1426,
+      "height": 1003,
+      "angleDegrees": 180,
+      "display": 3
+    },
+    {
+      "file": "duo-aperto-scheda-light.webp",
+      "sourceSha256": "2425673246fea8a8ddef025eb23b1fb23bef609b1bc117164a7d6a94c2b0440e",
+      "sha256": "898cba5852a7b38a937697a42a33e61813ef2b89cb19266269d2df6f3fa871f5",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-record",
+      "width": 1426,
+      "height": 1003,
+      "angleDegrees": 180,
+      "display": 3
+    },
+    {
+      "file": "duo-aperto-terapie-dark.webp",
+      "sourceSha256": "18dec282c669d5525d2158bdcb2cf63f8857816d4d63052308e11f68b667cada",
+      "sha256": "a60f835f1a635aa79944f3f30e620626ea4c83242dd44925504981730ab722b7",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-therapies",
+      "width": 1426,
+      "height": 1003,
+      "angleDegrees": 180,
+      "display": 3
+    },
+    {
+      "file": "duo-aperto-terapie-light.webp",
+      "sourceSha256": "3ffbc6bba185f0c9d7d90c1aae527eadb428f5ec050a0f5e9236c9ed3574a13d",
+      "sha256": "c07eaaa191fa3e42d75ddb3cf228b18972884931a647f2031db82a0f0e0c9751",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-therapies",
+      "width": 1426,
+      "height": 1003,
+      "angleDegrees": 180,
+      "display": 3
+    },
+    {
+      "file": "duo-chiuso-scheda-dark.webp",
+      "sourceSha256": "d858c0692af8c90cf6f942cce3efd34bcbe9cbdd3c67ac06119c86c44f3e8599",
+      "sha256": "95f592468bc488d2193798fbcbe71238fcbe7fbb649d5a1df799ad79cb2b27e6",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-record",
+      "width": 699,
+      "height": 1017,
+      "angleDegrees": 0,
+      "display": 1
+    },
+    {
+      "file": "duo-chiuso-scheda-light.webp",
+      "sourceSha256": "81afcd292f78d85f7e239d2788656161b3368abd55f4aefd496905ae6fb5b402",
+      "sha256": "adb5d70812811a840807cb3cb1161707b3d461d46fa1310074ddc63fd40aba8d",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-record",
+      "width": 699,
+      "height": 1017,
+      "angleDegrees": 0,
+      "display": 1
+    },
+    {
+      "file": "duo-chiuso-terapie-dark.webp",
+      "sourceSha256": "e28066ed9244a7e848d13ecb7febdacec6e0add627c630f3d06618875dce5df7",
+      "sha256": "ad9a1787aadbb9be241a30c875344bb6691187f0394324767acfd42d47002dac",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-therapies",
+      "width": 699,
+      "height": 1017,
+      "angleDegrees": 0,
+      "display": 1
+    },
+    {
+      "file": "duo-chiuso-terapie-light.webp",
+      "sourceSha256": "174907916a93a20e033d79a658823d15f90a7951f48920a3c22e784ca931229d",
+      "sha256": "11a0f9930a8f134cf8d2ae39d8c43416273bd9c9b149e116356fbdd4eff9e736",
+      "surface": "iPhone Duo, iOS 27.3 (24C64), Xcode 27.3 (27C47)",
+      "seed": "MEDIFLOW_APPLE_DEMO",
+      "view": "patient-therapies",
+      "width": 699,
+      "height": 1017,
+      "angleDegrees": 0,
+      "display": 1
+    },
+    {
+      "file": "scheda-dark.webp",
+      "sourceSha256": "df3fc23b2e4025c1bb669b41aae78aec97b89a5431333819805bdf41b43db6db",
+      "sha256": "fcd242dc8670062e31ed48245bee0e888c468699540c5c20e85366527e7c3cca",
+      "surface": "Web",
+      "seed": "scripts/product-capture/site-capture.spec.ts",
+      "view": "patient-record",
+      "width": 2000,
+      "height": 1250,
+      "capturedAt": "2026-12-31T12:39:58.729Z"
+    },
+    {
+      "file": "scheda-light.webp",
+      "sourceSha256": "5306ac023994895f7d2e364543fdb55706995f945db3bb274dfe8e2498f244b5",
+      "sha256": "456209a16c4f27019cc7004251dd82dc693c45e7369e61fcbbc2a27b219c3a78",
+      "surface": "Web",
+      "seed": "scripts/product-capture/site-capture.spec.ts",
+      "view": "patient-record",
+      "width": 2000,
+      "height": 1250,
+      "capturedAt": "2026-12-31T12:40:01.595Z"
+    },
+    {
+      "file": "scheda-mobile-dark.webp",
+      "sourceSha256": "10e530b0c4945d90e0ab132073f0018b87e39b83b1cb6cfda5974211f4d735ab",
+      "sha256": "970871c15497c3625753876576820f026da4424cac5b98f95a4c43cd210020d3",
+      "surface": "Web",
+      "seed": "scripts/product-capture/site-capture.spec.ts",
+      "view": "patient-record-mobile",
+      "width": 780,
+      "height": 1688,
+      "capturedAt": "2026-12-31T12:39:57.268Z"
+    },
+    {
+      "file": "scheda-mobile-light.webp",
+      "sourceSha256": "61d3247e741cd0bc1b9cd1c0c086ff98c950757d737d9fe0fe30447336e55848",
+      "sha256": "f52c22e4988d4693f0c620e067ea87ca778576a9e7ad5862417d9a5c85a5654c",
+      "surface": "Web",
+      "seed": "scripts/product-capture/site-capture.spec.ts",
+      "view": "patient-record-mobile",
+      "width": 780,
+      "height": 1688,
+      "capturedAt": "2026-12-31T12:40:00.136Z"
+    }
+  ],
+  "duoCapturedOn": "2026-12-30"
+}

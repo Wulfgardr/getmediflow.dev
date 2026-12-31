@@ -1,0 +1,5 @@
+/come-e-fatto /come-fatto 301
+/come-e-fatto/ /come-fatto 301
+/come-e-fatto.html /come-fatto 301
+/404 /pagina-mancante 200
+/en/404 /en/page-not-found 200

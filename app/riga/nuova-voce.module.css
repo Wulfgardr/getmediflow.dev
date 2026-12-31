@@ -1,0 +1,286 @@
+.nuova {
+  margin-top: clamp(26px, 5vh, 52px);
+}
+
+.capo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 0 var(--lato);
+  font-size: var(--corpo-nota);
+  color: var(--muto);
+}
+
+.capo label {
+  color: var(--inchiostro);
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 0.28em;
+}
+
+.nuova:has(.campo:focus-visible) .capo label {
+  text-decoration: underline 3px var(--inchiostro);
+}
+
+.stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.stato[data-ink='bozza'],
+.stato[data-ink='rilettura'] {
+  color: var(--fresco);
+}
+
+.stato[data-ink='registrata'] {
+  color: var(--inchiostro);
+}
+
+.punto {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid var(--matita);
+  background: transparent;
+  transition:
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.28s var(--curva);
+}
+
+.stato[data-ink='bozza'] .punto {
+  border-color: var(--fresco);
+  background: var(--fresco);
+}
+
+.stato[data-ink='rilettura'] .punto {
+  border-color: var(--fresco);
+  background: var(--l1);
+}
+
+.stato[data-ink='registrata'] .punto {
+  border-color: var(--inchiostro);
+  background: var(--inchiostro);
+  transform: scale(1.08);
+}
+
+.foglio {
+  --r: 58px;
+  display: grid;
+  margin-top: 6px;
+}
+
+.campo,
+.misura {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0 var(--lato);
+  font-family: var(--voce);
+  font-weight: 380;
+  font-size: clamp(25px, 2.2vw, 36px);
+  line-height: var(--r);
+  font-variant-numeric: lining-nums;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.misura {
+  visibility: hidden;
+  pointer-events: none;
+  min-height: var(--r);
+}
+
+.campo {
+  min-height: var(--r);
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  border-radius: 0;
+  color: var(--fresco);
+  caret-color: var(--fresco);
+  background:
+    linear-gradient(var(--inchiostro), var(--inchiostro)) 0 100% / 100% 3.5px
+      no-repeat,
+    repeating-linear-gradient(
+      transparent 0 calc(var(--r) - 2px),
+      var(--matita) calc(var(--r) - 2px) var(--r)
+    );
+  transition: color 0.28s ease;
+}
+
+.campo[data-ink='bozza'] {
+  background:
+    linear-gradient(var(--fresco), var(--fresco)) 0 100% / 100% 3.5px no-repeat,
+    repeating-linear-gradient(
+      transparent 0 calc(var(--r) - 2px),
+      var(--matita) calc(var(--r) - 2px) var(--r)
+    );
+}
+
+.campo::placeholder {
+  color: var(--muto);
+  opacity: 0.78;
+}
+
+.campo[readonly] {
+  color: var(--inchiostro);
+}
+
+.campo:focus-visible {
+  outline: 0;
+  background:
+    linear-gradient(var(--inchiostro), var(--inchiostro)) 0 100% / 100% 5px
+      no-repeat,
+    repeating-linear-gradient(
+      transparent 0 calc(var(--r) - 2px),
+      var(--matita) calc(var(--r) - 2px) var(--r)
+    );
+}
+
+.sotto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 28px;
+  padding: 14px var(--lato) 0;
+  min-height: 68px;
+  font-size: var(--corpo-nota);
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.premi {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 22px;
+  background: var(--inchiostro);
+  color: var(--l1);
+  font: 540 var(--corpo-nota) / 1 var(--voce);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.premi:hover {
+  background: var(--fresco);
+  color: var(--l1);
+}
+
+.secondario {
+  appearance: none;
+  border: 0;
+  background: none;
+  min-height: 44px;
+  padding: 0 2px;
+  font: 500 var(--corpo-nota) / 1.4 var(--voce);
+  color: var(--muto);
+  text-decoration: underline 1.5px var(--matita);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.secondario:hover {
+  color: var(--fresco);
+  text-decoration-color: var(--fresco);
+}
+
+.nota {
+  margin: 0;
+  color: var(--muto);
+  max-width: 58ch;
+  line-height: 1.42;
+}
+
+.domanda {
+  padding: 6px var(--lato) 0;
+  font-size: var(--corpo-nota);
+  color: var(--muto);
+}
+
+.domanda summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline 1.5px var(--matita);
+  text-underline-offset: 0.22em;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.domanda summary::-webkit-details-marker {
+  display: none;
+}
+
+.domanda summary:hover {
+  color: var(--fresco);
+  text-decoration-color: var(--fresco);
+}
+
+.domanda p {
+  margin: 4px 0 0;
+  max-width: 58ch;
+  line-height: 1.42;
+}
+
+@media (max-width: 760px) {
+  .foglio {
+    --r: 48px;
+  }
+
+  .campo,
+  .misura {
+    font-size: clamp(21px, 5.4vw, 28px);
+  }
+}
+
+@media (forced-colors: active) {
+  .misura {
+    border-bottom: 2px solid transparent;
+  }
+
+  .campo {
+    border-bottom: 2px solid CanvasText;
+  }
+
+  .campo:focus-visible {
+    border-bottom-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .nuova:has(.campo:focus-visible) .capo label {
+    text-decoration-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capo label,
+  .punto,
+  .campo,
+  .premi,
+  .secondario,
+  .domanda summary {
+    transition: none;
+  }
+}

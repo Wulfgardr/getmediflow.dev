@@ -1,0 +1,57 @@
+name: Sito MediFlow
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Destinazione da verificare
+        type: choice
+        required: true
+        options:
+          - preview
+          - live
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      WRANGLER_WRITE_LOGS: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Dipendenze dal file di blocco
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run check:dist
+      - name: Riproducibilità della build
+        run: |
+          find release -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/first.sha256"
+          npm run build
+          find release -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/second.sha256"
+          diff -u "$RUNNER_TEMP/first.sha256" "$RUNNER_TEMP/second.sha256"
+          sha256sum "$RUNNER_TEMP/second.sha256"
+      - run: npm run test:release
+      - name: Pacchetto statico
+        run: node_modules/.bin/wrangler deploy --config ops/wrangler.jsonc --dry-run
+      - name: Verifica dell'anteprima da GitHub
+        if: inputs.target == 'preview'
+        run: npm run verify -- https://getmediflow-dev.leopg.workers.dev | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Verifica del sito pubblico da GitHub
+        if: inputs.target == 'live'
+        run: npm run verify -- https://getmediflow.dev | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Chrome su desktop e telefono
+        run: npm run test:browser

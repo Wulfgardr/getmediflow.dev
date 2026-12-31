@@ -1,0 +1,43 @@
+{
+  "view": "nuova-voce",
+  "title": "Scheda con una nuova voce",
+  "themes": {
+    "giorno": {
+      "capture": "giorno-1440/nuova-voce.png",
+      "target": "product/scheda-nuova-voce-light.png",
+      "detail": "scheda-dettaglio.png"
+    },
+    "grafite": {
+      "capture": "grafite-1440/nuova-voce.png",
+      "target": "product/scheda-nuova-voce-dark.png",
+      "detail": "scheda-dettaglio-scura.png"
+    }
+  },
+  "detail": {
+    "width": 873,
+    "height": 313,
+    "crops": [
+      {
+        "sourceBounds": [555, 369, 995, 409],
+        "destination": [20, 20]
+      },
+      {
+        "sourceBounds": [555, 603, 805, 653],
+        "destination": [20, 80]
+      },
+      {
+        "sourceBounds": [2517, 603, 2805, 653],
+        "destination": [565, 80]
+      },
+      {
+        "sourceBounds": [601, 809, 1432, 952],
+        "destination": [26, 150]
+      }
+    ],
+    "alt": {
+      "it": "Nuova voce al passo 1, Scrivi. Resoconto clinico, bozza non registrata: Rivista la documentazione portata alla visita. Concordare il prossimo controllo e completare la riconciliazione delle terapie.",
+      "en": "New entry at step 1, Write. Clinical report, draft not recorded: reviewed the documents brought to the visit; agree on the next follow-up and complete the medication reconciliation."
+    },
+    "backgroundSample": [555, 1165]
+  }
+}

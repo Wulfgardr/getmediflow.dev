@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "release": null,
+  "previousRelease": "v0.9.0",
+  "repository": "https://github.com/Wulfgardr/mediflow",
+  "revision": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "revisionDate": "2026-12-29T19:18:53+01:00",
+  "tokenSnapshotDate": "2026-12-10",
+  "sources": [
+    {
+      "path": "docs/development-usage.md",
+      "sha256": "ec07be2bf676ff4e95813611ffd5919ee8cb3d865f203d7c8915d4fa260a6dab"
+    },
+    {
+      "path": "docs/data/development-usage.json",
+      "sha256": "93fb0d8aeb754e874a7da7d57789c7e264515174cb98784f5a7e6dbf8acabe9e"
+    },
+    {
+      "path": "docs/known-limitations.md",
+      "sha256": "2c1bbe91ac034609d926d8d49e5d7f215599c7f65e3e3a716ea4bcc6f51273ce"
+    }
+  ],
+  "artifacts": {
+    "atlasSha256": "2e045104d47ae1f862a065293e906fb93fd70519f0b82c36457e7445e355061f",
+    "usageSha256": "93fb0d8aeb754e874a7da7d57789c7e264515174cb98784f5a7e6dbf8acabe9e",
+    "disclosureSha256": "31ba6fb9cada833dc75d7236e5daa976c5873e32e870aadcb5aca18be3bd7a49"
+  }
+}

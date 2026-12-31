@@ -1,0 +1,311 @@
+.top nav {
+  gap: 17px;
+  white-space: nowrap;
+}
+.top nav a[aria-current='page'] {
+  color: var(--fresh);
+}
+.home-development-line {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--corpo-nota);
+  color: var(--secondary);
+}
+.home-development-line a,
+.development-credits a,
+.development-provenance a:last-child,
+.usage a,
+.atlas-guide a,
+.atlas-attribution a {
+  color: var(--fresh);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.development-intro h1,
+.atlas-page-intro h1 {
+  margin: 14px 0 28px;
+}
+.development-declaration {
+  max-width: 850px;
+  font-size: var(--corpo-guida);
+  line-height: 1.34;
+}
+.development-declaration p + p {
+  margin-top: 22px;
+  font-size: var(--corpo-testo);
+  line-height: 1.42;
+  color: var(--secondary);
+}
+.development-provenance {
+  display: grid;
+  gap: 8px;
+  padding: 20px 24px;
+  margin-top: 32px;
+  border-left: 2px solid var(--fresh);
+  background: var(--draft);
+  font-size: var(--corpo-nota);
+}
+.development-provenance code {
+  overflow-wrap: anywhere;
+  font:
+    12px 'IBM Plex Mono',
+    monospace;
+}
+.development-provenance p {
+  color: var(--secondary);
+  max-width: 85ch;
+}
+.development-responsibilities h2,
+.development-consumption h2,
+.development-credits h2 {
+  margin: 10px 0 32px;
+}
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.development-responsibilities table,
+.usage table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--corpo-nota);
+}
+.table-scroll caption {
+  text-align: left;
+  margin: 24px 0 12px;
+  font-weight: 600;
+}
+.table-scroll th,
+.table-scroll td {
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 18px 16px 0;
+  vertical-align: top;
+}
+.table-scroll thead th {
+  font-weight: 500;
+  color: var(--secondary);
+  font-size: var(--corpo-nota);
+}
+.table-scroll tbody th {
+  font-weight: 500;
+}
+.responsibility-table th:first-child {
+  width: 36%;
+}
+.responsibility-table td:nth-child(2) {
+  width: 32%;
+}
+.responsibility-table a {
+  color: var(--fresh);
+}
+.development-principle {
+  margin: 28px 0;
+  color: var(--secondary);
+}
+.development-principles {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+.development-principles li {
+  margin: 8px 0;
+}
+.development-credits p + p {
+  margin-top: 20px;
+}
+.usage-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: end;
+  margin-top: 35px;
+}
+.usage-heading > p {
+  font-size: var(--corpo-nota);
+  color: var(--secondary);
+  max-width: 38ch;
+}
+.usage-total {
+  font:
+    300 clamp(32px, 4vw, 48px)/1.3 Solway,
+    Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.usage-total span {
+  display: block;
+  font: 420 var(--corpo-nota) / 1.5 var(--voce);
+  color: var(--secondary);
+}
+.usage-figure {
+  margin: 34px 0 0;
+}
+.usage-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.usage-grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.usage-axis {
+  fill: var(--secondary);
+  font: 500 14px var(--voce);
+}
+.usage-provider-0 {
+  fill: var(--fresh);
+  background: var(--fresh);
+}
+.usage-provider-1 {
+  fill: var(--pencil);
+  background: var(--pencil);
+}
+.usage-provider-2 {
+  fill: var(--ink);
+  background: var(--ink);
+}
+.usage-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: var(--corpo-nota);
+  color: var(--secondary);
+}
+.usage-legend {
+  display: flex;
+  gap: 22px;
+}
+.usage-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.usage-legend i {
+  width: 10px;
+  height: 10px;
+}
+.usage-limits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin: 28px 0;
+  font-size: var(--corpo-nota);
+  color: var(--secondary);
+}
+.usage td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.usage td small,
+.usage th small {
+  display: block;
+  font-weight: 400;
+  font-size: var(--corpo-nota);
+  color: var(--secondary);
+  white-space: normal;
+}
+.usage details > p {
+  margin: 20px 0;
+  font-size: var(--corpo-nota);
+}
+.usage .table-scroll {
+  margin-bottom: 16px;
+}
+.site main > .development-map {
+  padding: 56px 24px;
+}
+.development-map > .section-intro {
+  margin-inline: 0;
+}
+.development-map > .section-intro {
+  margin-bottom: 30px;
+}
+.atlas-attribution {
+  max-width: 100%;
+  padding: 0;
+}
+.atlas-guide ul {
+  columns: 2;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 36px;
+}
+.atlas-guide li {
+  padding: 8px 0;
+  font-size: var(--corpo-nota);
+  overflow-wrap: anywhere;
+}
+.atlas-guide code {
+  font:
+    12px 'IBM Plex Mono',
+    monospace;
+}
+@media (max-width: 1100px) {
+  .top .wrap {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+  .top > .wrap > nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 22px;
+  }
+  .top > .wrap > nav a {
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .site main > .development-map {
+    padding: 36px 16px;
+  }
+  .development-map > .section-intro {
+    margin-left: 4px;
+    margin-right: 4px;
+  }
+  .development-declaration {
+    font-size: 22px;
+  }
+  .development-provenance {
+    padding: 16px;
+  }
+  .development-responsibilities table {
+    font-size: 15px;
+  }
+  .responsibility-table th:first-child {
+    width: 31%;
+  }
+  .responsibility-table td:nth-child(2) {
+    width: 33%;
+  }
+  .table-scroll th,
+  .table-scroll td {
+    padding-right: 9px;
+  }
+  .usage-heading {
+    display: block;
+  }
+  .usage-heading > p {
+    margin-top: 18px;
+  }
+  .usage-limits {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .usage-axis {
+    font-size: 32px;
+  }
+  .usage-figure svg {
+    min-height: 150px;
+  }
+  .atlas-guide ul {
+    columns: 1;
+  }
+}

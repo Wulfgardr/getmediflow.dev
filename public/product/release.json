@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "revision": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "stage": "candidate",
+  "published": "0.9.0",
+  "publishedUrl": "https://github.com/Wulfgardr/mediflow/releases/tag/v0.9.0",
+  "upcoming": null,
+  "superseded": [
+    "0.9.1"
+  ],
+  "upgradeFrom": "0.9.0",
+  "upgradeFromUrl": "https://github.com/Wulfgardr/mediflow/releases/tag/v0.9.0",
+  "schema": {
+    "source": "lib/sqlite-schema-open.ts",
+    "from": 3,
+    "to": 20
+  },
+  "app": {
+    "source": "native/MediFlowAppleApp/MediFlowAppleApp.xcodeproj/project.pbxproj",
+    "version": "0.9.1",
+    "build": 97
+  }
+}

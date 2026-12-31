@@ -1,0 +1,17 @@
+{
+  "revision": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "date": "2026-12-29",
+  "counts": {
+    "lib": 1839,
+    "scripts": 544,
+    "docs": 431,
+    "native": 446,
+    "app": 334,
+    "components": 374,
+    "e2e": 235,
+    "packages": 94,
+    "plugins": 104,
+    "drizzle": 43
+  },
+  "experiments": false
+}

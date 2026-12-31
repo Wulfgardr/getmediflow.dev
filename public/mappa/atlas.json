@@ -1,0 +1,3001 @@
+{
+  "schemaVersion": 3,
+  "repository": "https://github.com/Wulfgardr/mediflow",
+  "revision": "65d0dd070a702a595f80a21235378882b40d2cf0",
+  "revisionDate": "2026-12-29T19:18:53+01:00",
+  "descriptions": {
+    "author": "Gemini 4 Neon",
+    "reviewer": "Leonardo Pegollo",
+    "approval": "pending",
+    "approvedOn": null,
+    "contentHash": "17d6a6332f9d4ca0c58d15f590080d90b172de3650dbea0af5ecffe5c0325ae1"
+  },
+  "structures": [
+    {
+      "id": "components",
+      "state": "main",
+      "code": "01",
+      "kind": "cards",
+      "title": {
+        "it": "Schermate",
+        "en": "Screens"
+      },
+      "summary": {
+        "it": "Come riconosci una proposta, una bozza e una voce registrata.",
+        "en": "How to tell a suggestion, a draft and a saved entry apart."
+      },
+      "what": {
+        "it": "Le schermate usano gli stessi elenchi, allegati e comandi di conferma. Colore e testo indicano a che punto è ciascuna voce.",
+        "en": "Screens share lists, attachments and confirmation controls. Labels and colour show the status of each item."
+      },
+      "how": {
+        "it": "Il documento Punto d’inchiostro descrive i colori dei diversi stati. Le pagine usano gli stessi componenti React per mostrarli.",
+        "en": "The Punto d’inchiostro design guide assigns a colour to each state. Pages use the same React components to show them."
+      },
+      "paths": [
+        "components/",
+        "components/document-upload.tsx"
+      ],
+      "docs": [
+        "DESIGN.md"
+      ],
+      "adrs": [
+        "0186-punto-inchiostro"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Le misure pubblicate non coprono tutte le finestre di dialogo o tutti i messaggi di errore. Restano da verificare lo zoom e l’uso con le tecnologie assistive.",
+            "en": "The published measurements cover only some dialogs and error messages. Zoom and assistive technologies still need testing."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "non copre ogni dialogo, ogni stato di errore",
+          "quoteEn": "does not cover every dialog, every error state"
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Vista",
+            "en": "View"
+          },
+          "description": {
+            "it": "I dati si dispongono intorno al compito della visita.",
+            "en": "Data is laid out around the task of the visit."
+          },
+          "path": "components/",
+          "source": {
+            "path": "components/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/components"
+          }
+        },
+        {
+          "title": {
+            "it": "Azione",
+            "en": "Action"
+          },
+          "description": {
+            "it": "Il controllo deve dire chiaramente che cosa fa ai dati.",
+            "en": "Controls are meant to state clearly what they do to the data."
+          },
+          "path": "DESIGN.md",
+          "source": {
+            "path": "DESIGN.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/DESIGN.md"
+          }
+        },
+        {
+          "title": {
+            "it": "Esito",
+            "en": "Outcome"
+          },
+          "description": {
+            "it": "Lo stato visibile deve corrispondere all’esito osservato.",
+            "en": "The visible state must match the observed outcome."
+          },
+          "path": "docs/adr/0186-punto-inchiostro.md",
+          "source": {
+            "path": "docs/adr/0186-punto-inchiostro.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0186-punto-inchiostro.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "components/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/components"
+        },
+        {
+          "path": "components/document-upload.tsx",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/document-upload.tsx"
+        }
+      ],
+      "documents": [
+        {
+          "path": "DESIGN.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/DESIGN.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0186-punto-inchiostro.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0186-punto-inchiostro.md"
+        }
+      ],
+      "fileCount": 374
+    },
+    {
+      "id": "decisions",
+      "state": "main",
+      "code": "02",
+      "kind": "gate",
+      "title": {
+        "it": "Da decidere",
+        "en": "Pending decisions"
+      },
+      "summary": {
+        "it": "Dove rivedere le proposte ricavate dalle visite e dai documenti.",
+        "en": "Where to review suggestions from visits and documents."
+      },
+      "what": {
+        "it": "Ogni proposta ha accanto la fonte. Se una dose è incerta, puoi lasciarla in sospeso e continuare a rivedere le altre voci.",
+        "en": "Each suggestion comes with a source. If a dose is unclear, leave it pending and continue reviewing the other items."
+      },
+      "how": {
+        "it": "La pagina «Da decidere» raccoglie le proposte già presenti in MediFlow. Quando confermi una scelta, valgono gli stessi controlli della scheda.",
+        "en": "The review page brings together suggestions already in MediFlow. Confirming a choice runs the same checks as editing the record."
+      },
+      "paths": [
+        "app/da-decidere/"
+      ],
+      "docs": [
+        "docs/agent-visit.md"
+      ],
+      "adrs": [
+        "0202",
+        "0215"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Una prescrizione o un consiglio non provano che la persona abbia davvero assunto il farmaco.",
+            "en": "A prescription or a recommendation does not prove the person actually took the medicine."
+          },
+          "source": {
+            "path": "docs/adr/0215-conferma-delle-voci-chiare.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0215-conferma-delle-voci-chiare.md"
+          },
+          "quote": "Una prescrizione o un consiglio non attestano l’assunzione.",
+          "quoteEn": "A prescription or a piece of advice does not show that the medicine was taken."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Scelta",
+            "en": "Decision"
+          },
+          "description": {
+            "it": "Ogni voce si accetta, si corregge o si lascia in sospeso.",
+            "en": "Accept, edit or leave each item waiting."
+          },
+          "path": "app/da-decidere/page.tsx",
+          "source": {
+            "path": "app/da-decidere/page.tsx",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/da-decidere/page.tsx"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "app/da-decidere/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/app/da-decidere"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/agent-visit.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/agent-visit.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0202-da-decidere-e-decisione-voce-per-voce.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0202-da-decidere-e-decisione-voce-per-voce.md"
+        },
+        {
+          "path": "docs/adr/0215-conferma-delle-voci-chiare.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0215-conferma-delle-voci-chiare.md"
+        }
+      ],
+      "fileCount": 9
+    },
+    {
+      "id": "documents",
+      "state": "main",
+      "code": "03",
+      "kind": "cards",
+      "title": {
+        "it": "Lettura dei documenti",
+        "en": "Reading documents"
+      },
+      "summary": {
+        "it": "Come ritrovare nel referto il testo da cui è stato ricavato un dato.",
+        "en": "How to find the original passage in a report."
+      },
+      "what": {
+        "it": "MediFlow estrae il testo sul computer. Quando serve riconosce le parole nelle immagini delle pagine supportate. Ogni dato conserva il rimando al documento di origine.",
+        "en": "MediFlow extracts text on your computer. Where needed, it recognises words in images on supported pages. Each item links back to the original document."
+      },
+      "how": {
+        "it": "AnyDoc estrae il testo sul computer. Prima di proporre una sintesi, MediFlow controlla il documento e la sua provenienza.",
+        "en": "AnyDoc extracts the text on your computer. MediFlow checks the document and its source before offering a summary."
+      },
+      "paths": [
+        "lib/domain/documents/",
+        "lib/domain/documents/anydoc-local-extraction-runner.ts",
+        "components/document-upload.tsx"
+      ],
+      "docs": [
+        "ARCHITECTURE.md"
+      ],
+      "adrs": [
+        "0099",
+        "0102",
+        "0128"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Il riconoscimento del testo si interrompe con immagini caricate direttamente, PDF cifrati, file di formato incerto o se manca il motore locale. I vecchi indirizzi del servizio OCR restituiscono l’errore 410.",
+            "en": "Text recognition stops if you upload a standalone image, the PDF is encrypted, the file format is unclear or the local engine is missing. The old OCR endpoints return HTTP 410."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "Immagini dirette, documenti cifrati, formati ambigui o assenza del motore locale interrompono il percorso senza ripieghi; le route OCR legacy rispondono `410`.",
+          "quoteEn": "Direct images, encrypted documents, ambiguous formats or the absence of the local engine stop the workflow without fallbacks. Legacy OCR routes return `410`."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Documento",
+            "en": "Document"
+          },
+          "description": {
+            "it": "Scelgo il file del paziente.",
+            "en": "I pick the patient’s file."
+          },
+          "path": "components/document-upload.tsx",
+          "source": {
+            "path": "components/document-upload.tsx",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/document-upload.tsx"
+          }
+        },
+        {
+          "title": {
+            "it": "Estrazione locale",
+            "en": "Local extraction"
+          },
+          "description": {
+            "it": "Il testo esce sul computer senza invii impliciti.",
+            "en": "Text is extracted on the machine with no implicit external transfer."
+          },
+          "path": "lib/domain/documents/anydoc-local-extraction-runner.ts",
+          "source": {
+            "path": "lib/domain/documents/anydoc-local-extraction-runner.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/anydoc-local-extraction-runner.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Fonte e contesto",
+            "en": "Source and context"
+          },
+          "description": {
+            "it": "Il risultato resta legato al file ed al paziente giusti.",
+            "en": "The output stays tied to the right file and patient."
+          },
+          "path": "lib/ai-providers/fabric/document-synthesis-production-operation.ts",
+          "source": {
+            "path": "lib/ai-providers/fabric/document-synthesis-production-operation.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric/document-synthesis-production-operation.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/domain/documents/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents"
+        },
+        {
+          "path": "lib/domain/documents/anydoc-local-extraction-runner.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/anydoc-local-extraction-runner.ts"
+        },
+        {
+          "path": "components/document-upload.tsx",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/document-upload.tsx"
+        }
+      ],
+      "documents": [
+        {
+          "path": "ARCHITECTURE.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/ARCHITECTURE.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0099-ocr-document-locator-and-source-currentness.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0099-ocr-document-locator-and-source-currentness.md"
+        },
+        {
+          "path": "docs/adr/0102-document-synthesis-source-authority.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0102-document-synthesis-source-authority.md"
+        },
+        {
+          "path": "docs/adr/0128-local-desktop-ocr.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0128-local-desktop-ocr.md"
+        }
+      ],
+      "fileCount": 138
+    },
+    {
+      "id": "review",
+      "state": "main",
+      "code": "04",
+      "kind": "gate",
+      "title": {
+        "it": "Revisione dei documenti",
+        "en": "Reviewing documents"
+      },
+      "summary": {
+        "it": "Come confrontare un dato con il documento prima di registrarlo.",
+        "en": "How to compare an item with its source before saving it."
+      },
+      "what": {
+        "it": "Puoi correggere, accettare o scartare ogni proposta. Salvare la revisione conserva le tue scelte. Per aggiornare la scheda devi ancora applicarle.",
+        "en": "Edit, accept or reject each suggestion. Saving the review keeps your choices. Apply them to update the record."
+      },
+      "how": {
+        "it": "MediFlow tiene separati il testo letto, la tua decisione e la modifica della scheda.",
+        "en": "MediFlow keeps the extracted text, your decision and the change to the record separate."
+      },
+      "paths": [
+        "components/dossier-import-panel.tsx",
+        "lib/domain/documents/dossier-import.ts",
+        "lib/document-dossier-session.ts"
+      ],
+      "docs": [
+        "docs/clinical-write-roster.md"
+      ],
+      "adrs": [
+        "0051",
+        "0084"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Le anteprime di Smart Import e Document Synthesis richiedono la tua revisione. Solo quando applichi le scelte cambiano le diagnosi o le terapie.",
+            "en": "Smart Import and Document Synthesis both need your review. Diagnoses and medications change only when you apply your choices."
+          },
+          "source": {
+            "path": "docs/adr/0084-document-diagnoses-review-only.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0084-document-diagnoses-review-only.md"
+          },
+          "quote": "Il servizio non aggiunge o aggiorna `patients.diagnoses` automaticamente.",
+          "quoteEn": "The service does not automatically add or update `patients.diagnoses`."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Confronto",
+            "en": "Compare"
+          },
+          "description": {
+            "it": "Leggo i dati proposti accanto ai passaggi originali.",
+            "en": "I read proposed values next to the original passages."
+          },
+          "path": "components/dossier-import-panel.tsx",
+          "source": {
+            "path": "components/dossier-import-panel.tsx",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/dossier-import-panel.tsx"
+          }
+        },
+        {
+          "title": {
+            "it": "Scelta",
+            "en": "Choose"
+          },
+          "description": {
+            "it": "Accetto, correggo o lascio fuori ogni voce.",
+            "en": "I accept, edit or leave out each item."
+          },
+          "path": "lib/domain/documents/dossier-import.ts",
+          "source": {
+            "path": "lib/domain/documents/dossier-import.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/dossier-import.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Decisione",
+            "en": "Decision"
+          },
+          "description": {
+            "it": "La scelta viene chiusa in un contratto esplicito.",
+            "en": "The choice is sealed in an explicit contract."
+          },
+          "path": "lib/document-dossier-session.ts",
+          "source": {
+            "path": "lib/document-dossier-session.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/document-dossier-session.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "components/dossier-import-panel.tsx",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/dossier-import-panel.tsx"
+        },
+        {
+          "path": "lib/domain/documents/dossier-import.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/dossier-import.ts"
+        },
+        {
+          "path": "lib/document-dossier-session.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/document-dossier-session.ts"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/clinical-write-roster.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/clinical-write-roster.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0051-patient-import-decision-contract-between-review-and-persistence.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0051-patient-import-decision-contract-between-review-and-persistence.md"
+        },
+        {
+          "path": "docs/adr/0084-document-diagnoses-review-only.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0084-document-diagnoses-review-only.md"
+        }
+      ],
+      "fileCount": 3
+    },
+    {
+      "id": "voice",
+      "state": "trial",
+      "code": "05",
+      "kind": "cards",
+      "title": {
+        "it": "Dettatura sul Mac",
+        "en": "Dictation on Mac"
+      },
+      "summary": {
+        "it": "Come si passa da una registrazione a una bozza da rileggere.",
+        "en": "How a recording becomes a draft for review."
+      },
+      "what": {
+        "it": "Sul Mac puoi dettare una nota, registrare una visita a due voci o trascrivere un file audio. Prima di registrare il testo, rileggi in particolare i nomi dei farmaci e le dosi.",
+        "en": "On a Mac you can dictate a note, record a two-person visit or transcribe an audio file. Check medicine names and doses in particular before saving the text."
+      },
+      "how": {
+        "it": "Un servizio locale tiene l’audio in memoria, separato dal server web. Puoi installare il modello dal riquadro di registrazione o dalle Impostazioni.",
+        "en": "A local service keeps the audio in memory, separate from the web server. Install the model from the recording panel or Settings."
+      },
+      "paths": [
+        "app/api/local-voice/",
+        "lib/local-voice/"
+      ],
+      "docs": [
+        "docs/visita-a-voce.md"
+      ],
+      "adrs": [
+        "0204",
+        "0217",
+        "0218"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Le prove pubblicate usano voci sintetiche su un solo Mac. Restano da verificare i Mac meno recenti e le voci reali.",
+            "en": "Published timings use synthetic voices on a single Mac. Older hardware and real voices still need testing."
+          },
+          "source": {
+            "path": "docs/adr/0218-trascrizione-del-dettato-sul-mac.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0218-trascrizione-del-dettato-sul-mac.md"
+          },
+          "quote": "Restano da misurare i Mac meno recenti, le voci vere",
+          "quoteEn": "Older Macs and real voices still need measuring"
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Modello",
+            "en": "Model"
+          },
+          "description": {
+            "it": "Il modello si scarica solo quando lo chiedi.",
+            "en": "The model downloads only when you ask."
+          },
+          "path": "app/api/local-voice/model/route.ts",
+          "source": {
+            "path": "app/api/local-voice/model/route.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/local-voice/model/route.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "app/api/local-voice/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/local-voice"
+        },
+        {
+          "path": "lib/local-voice/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/local-voice"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/visita-a-voce.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/visita-a-voce.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0204-servizio-locale-della-voce.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0204-servizio-locale-della-voce.md"
+        },
+        {
+          "path": "docs/adr/0217-dettato-cifrato-su-iphone.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0217-dettato-cifrato-su-iphone.md"
+        },
+        {
+          "path": "docs/adr/0218-trascrizione-del-dettato-sul-mac.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0218-trascrizione-del-dettato-sul-mac.md"
+        }
+      ],
+      "fileCount": 31
+    },
+    {
+      "id": "native",
+      "state": "trial",
+      "code": "06",
+      "kind": "screen",
+      "title": {
+        "it": "iPhone e iPad",
+        "en": "iPhone and iPad"
+      },
+      "summary": {
+        "it": "Come si collega l’app al computer dell’ambulatorio.",
+        "en": "How the app connects to the clinic computer."
+      },
+      "what": {
+        "it": "Dal browser apri la cartella sul computer dell’ambulatorio. L’app per iPhone e iPad si collega a quel computer dopo l’abbinamento.",
+        "en": "Open the record in a browser on the clinic computer. Pair the iPhone or iPad app with that computer to connect."
+      },
+      "how": {
+        "it": "Il programma di avvio gestisce il collegamento. Il codice SwiftUI dell’app si trova in native/MediFlowAppleApp.",
+        "en": "The launcher manages the connection. The app’s SwiftUI code is in native/MediFlowAppleApp."
+      },
+      "paths": [
+        "native/",
+        "native/README.md",
+        "native/MediFlowAppleApp/"
+      ],
+      "docs": [
+        "docs/native-setup.md",
+        "docs/native-testing.md"
+      ],
+      "adrs": [
+        "0200",
+        "0005"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Le prove sul simulatore lasciano aperte due verifiche. Una riguarda VoiceOver sui dispositivi fisici, l’altra i requisiti dell’App Store.",
+            "en": "Two checks remain after simulator testing. One covers VoiceOver on a physical device, the other the App Store requirements."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "VoiceOver verificato su iPhone o iPad",
+          "quoteEn": "VoiceOver verified on iPhone or iPad"
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "App mobile",
+            "en": "Native interface"
+          },
+          "description": {
+            "it": "L’interfaccia segue lo schermo di iPhone ed iPad.",
+            "en": "The interface adapts to iPhone and iPad."
+          },
+          "path": "native/",
+          "source": {
+            "path": "native/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/native"
+          }
+        },
+        {
+          "title": {
+            "it": "Contratto",
+            "en": "Shared contract"
+          },
+          "description": {
+            "it": "Ogni richiesta passa da API documentate.",
+            "en": "Every request goes over documented APIs."
+          },
+          "path": "native/README.md",
+          "source": {
+            "path": "native/README.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/README.md"
+          }
+        },
+        {
+          "title": {
+            "it": "Postazione",
+            "en": "Workstation"
+          },
+          "description": {
+            "it": "L’archivio autorevole resta sul computer dello studio.",
+            "en": "The authoritative archive stays on the clinic computer."
+          },
+          "path": "docs/adr/0200-web-standard-launcher-e-ritiro-app-desktop.md",
+          "source": {
+            "path": "docs/adr/0200-web-standard-launcher-e-ritiro-app-desktop.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0200-web-standard-launcher-e-ritiro-app-desktop.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "native/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/native"
+        },
+        {
+          "path": "native/README.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/README.md"
+        },
+        {
+          "path": "native/MediFlowAppleApp/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/native/MediFlowAppleApp"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/native-setup.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/native-setup.md"
+        },
+        {
+          "path": "docs/native-testing.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/native-testing.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0200-web-standard-launcher-e-ritiro-app-desktop.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0200-web-standard-launcher-e-ritiro-app-desktop.md"
+        },
+        {
+          "path": "docs/adr/0005-web-native-functional-parity.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0005-web-native-functional-parity.md"
+        }
+      ],
+      "fileCount": 446
+    },
+    {
+      "id": "headless",
+      "state": "trial",
+      "code": "07",
+      "kind": "tall",
+      "title": {
+        "it": "Richieste dalla chat",
+        "en": "Chat requests"
+      },
+      "summary": {
+        "it": "A quali operazioni di MediFlow può accedere un assistente e con quali permessi.",
+        "en": "Which actions an assistant can request and which permissions it needs."
+      },
+      "what": {
+        "it": "La chat può chiedere solo le operazioni previste dal collegamento. MediFlow controlla la sessione e i permessi e conserva le chiavi dell’archivio.",
+        "en": "Chat can only request operations offered by the integration. MediFlow checks the session and permissions and keeps the archive keys."
+      },
+      "how": {
+        "it": "Le richieste della chat passano dal connettore MCP ai servizi di MediFlow. Il connettore non accede direttamente al database SQLite.",
+        "en": "The MCP connector passes requests from chat to MediFlow services. It has no direct access to the SQLite database."
+      },
+      "paths": [
+        "lib/headless/",
+        "packages/mcp/src/contracts.ts",
+        "packages/mcp/src/desktop-chat-server.ts",
+        "packages/mcp/src/server.ts",
+        "packages/mcp/src/operation-client.ts"
+      ],
+      "docs": [
+        "ARCHITECTURE.md"
+      ],
+      "adrs": [
+        "0100",
+        "0159",
+        "0160"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Un comando da solo non dà nuovi permessi e non basta per applicare una modifica. La compatibilità va verificata per ciascun programma esterno.",
+            "en": "A command alone cannot grant permission or apply a change. Compatibility needs checking for each external application."
+          },
+          "source": {
+            "path": "docs/adr/0100-fabric-vs-headless-semantic-plane.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0100-fabric-vs-headless-semantic-plane.md"
+          },
+          "quote": "Non può creare autorità, scegliere provider o venue, coniare conferme, né eseguire `apply`.",
+          "quoteEn": "It cannot create authority, choose a provider or venue, mint confirmations, or execute `apply`."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Richiesta",
+            "en": "Intent"
+          },
+          "description": {
+            "it": "L’assistente chiama un’operazione nominata.",
+            "en": "The assistant calls a named operation."
+          },
+          "path": "packages/mcp/src/server.ts",
+          "source": {
+            "path": "packages/mcp/src/server.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/server.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Contratto",
+            "en": "Contract"
+          },
+          "description": {
+            "it": "L’operazione deve avere contratto ed autorizzazione.",
+            "en": "The operation needs a contract and permission."
+          },
+          "path": "packages/mcp/src/contracts.ts",
+          "source": {
+            "path": "packages/mcp/src/contracts.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/contracts.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Risposta",
+            "en": "Outcome"
+          },
+          "description": {
+            "it": "Il server risponde solo dentro il perimetro ammesso.",
+            "en": "The server replies strictly within its allowed scope."
+          },
+          "path": "packages/mcp/src/operation-client.ts",
+          "source": {
+            "path": "packages/mcp/src/operation-client.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/operation-client.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/headless/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/headless"
+        },
+        {
+          "path": "packages/mcp/src/contracts.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/contracts.ts"
+        },
+        {
+          "path": "packages/mcp/src/desktop-chat-server.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/desktop-chat-server.ts"
+        },
+        {
+          "path": "packages/mcp/src/server.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/server.ts"
+        },
+        {
+          "path": "packages/mcp/src/operation-client.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/operation-client.ts"
+        }
+      ],
+      "documents": [
+        {
+          "path": "ARCHITECTURE.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/ARCHITECTURE.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0100-fabric-vs-headless-semantic-plane.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0100-fabric-vs-headless-semantic-plane.md"
+        },
+        {
+          "path": "docs/adr/0159-plugin-local-ui-navigation.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0159-plugin-local-ui-navigation.md"
+        },
+        {
+          "path": "docs/adr/0160-mediflow-in-desktop-chat.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0160-mediflow-in-desktop-chat.md"
+        }
+      ],
+      "fileCount": 10
+    },
+    {
+      "id": "fabric",
+      "state": "off",
+      "code": "08",
+      "kind": "tall",
+      "title": {
+        "it": "Funzioni di intelligenza artificiale",
+        "en": "AI features"
+      },
+      "summary": {
+        "it": "Quali proposte puoi chiedere a un modello e quali dati può ricevere.",
+        "en": "Which suggestions a model can make and which data it can receive."
+      },
+      "what": {
+        "it": "Se attivi una funzione, il modello prepara una bozza. MediFlow controlla separatamente che il modello sia disponibile, che possa ricevere i dati e che tu possa registrare il risultato.",
+        "en": "When enabled, a model can prepare a draft. MediFlow checks model availability, permission to share data and permission to save the result separately."
+      },
+      "how": {
+        "it": "MediFlow abbina il modello alla funzione richiesta. Prima di mostrarti una sintesi verifica quali dati hai selezionato, il contesto e la fonte.",
+        "en": "MediFlow matches the model to the task. Before showing a summary it checks the selected data, the context and the source."
+      },
+      "paths": [
+        "lib/ai-providers/fabric/",
+        "lib/ai-providers/fabric/function-model-dispatch.ts",
+        "lib/ai-providers/fabric/document-synthesis-production-operation.ts"
+      ],
+      "docs": [
+        "docs/known-limitations.md"
+      ],
+      "adrs": [
+        "0129",
+        "0100",
+        "0134"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Nella nota del 16 ottobre la generazione con ChatGPT per le quattro funzioni era ancora da verificare. La nota non documenta una nuova prova su questa versione, né una valutazione per l’uso clinico.",
+            "en": "The 16 October note lists ChatGPT generation for all four functions as unverified. It reports neither a further test on this version nor an assessment for clinical use."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "La generazione nelle quattro funzioni non è ancora stata verificata",
+          "quoteEn": "Generation in the four functions has not yet been verified"
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Funzione",
+            "en": "Function"
+          },
+          "description": {
+            "it": "Viene chiesta una funzione con un nome preciso.",
+            "en": "A named function is requested."
+          },
+          "path": "lib/ai-providers/fabric/function-model-dispatch.ts",
+          "source": {
+            "path": "lib/ai-providers/fabric/function-model-dispatch.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric/function-model-dispatch.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Controlli",
+            "en": "Checks"
+          },
+          "description": {
+            "it": "Fonte, contesto e disponibilità devono reggere ancora.",
+            "en": "Source, context and availability must still hold."
+          },
+          "path": "lib/ai-providers/fabric/document-synthesis-production-operation.ts",
+          "source": {
+            "path": "lib/ai-providers/fabric/document-synthesis-production-operation.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric/document-synthesis-production-operation.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Proposta",
+            "en": "Proposal"
+          },
+          "description": {
+            "it": "Arriva solo un’anteprima da leggere.",
+            "en": "Only a preview comes back to read."
+          },
+          "path": "lib/ai-providers/fabric/document-synthesis-fabric-production-composition.ts",
+          "source": {
+            "path": "lib/ai-providers/fabric/document-synthesis-fabric-production-composition.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric/document-synthesis-fabric-production-composition.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/ai-providers/fabric/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric"
+        },
+        {
+          "path": "lib/ai-providers/fabric/function-model-dispatch.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric/function-model-dispatch.ts"
+        },
+        {
+          "path": "lib/ai-providers/fabric/document-synthesis-production-operation.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/ai-providers/fabric/document-synthesis-production-operation.ts"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/known-limitations.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0129-function-model-catalog-preferences.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0129-function-model-catalog-preferences.md"
+        },
+        {
+          "path": "docs/adr/0100-fabric-vs-headless-semantic-plane.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0100-fabric-vs-headless-semantic-plane.md"
+        },
+        {
+          "path": "docs/adr/0134-chatgpt-subscription-synthesis-execution.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0134-chatgpt-subscription-synthesis-execution.md"
+        }
+      ],
+      "fileCount": 123
+    },
+    {
+      "id": "routes",
+      "state": "main",
+      "code": "09",
+      "kind": "screen",
+      "title": {
+        "it": "Pagine e richieste al server",
+        "en": "Pages and server requests"
+      },
+      "summary": {
+        "it": "Il server controlla la sessione e i permessi di chi apre una pagina o invia una richiesta.",
+        "en": "The server checks the session and permissions for each request."
+      },
+      "what": {
+        "it": "Le pagine mostrano pazienti, diario e impostazioni. Il server verifica le richieste prima di passarle al servizio che le esegue.",
+        "en": "The pages show patients, the diary and settings. The server checks each request before it reaches the relevant service."
+      },
+      "how": {
+        "it": "Nella cartella app/ si trovano le pagine e gli indirizzi delle API. Le richieste dei programmi esterni seguono le regole di /api/v1.",
+        "en": "The app/ directory contains pages and API routes. External applications follow the rules for /api/v1."
+      },
+      "paths": [
+        "app/",
+        "app/api/patients/route.ts"
+      ],
+      "docs": [
+        "ARCHITECTURE.md"
+      ],
+      "adrs": [
+        "0123",
+        "0010"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Quando cambi pagina potresti perdere una bozza. Il browser conserva la disposizione delle schermate, ma il salvataggio automatico delle bozze non è garantito.",
+            "en": "You may lose a draft when you change pages. The browser remembers the layout, but drafts may not be saved automatically."
+          },
+          "source": {
+            "path": "docs/adr/0123-official-web-ui-navigation-compositions.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0123-official-web-ui-navigation-compositions.md"
+          },
+          "quote": "non promette recupero durevole di tutte le bozze o salvataggio automatico.",
+          "quoteEn": "does not promise durable recovery of all drafts or automatic saving."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Richiesta",
+            "en": "Request"
+          },
+          "description": {
+            "it": "Apro una pagina o chiedo un’operazione.",
+            "en": "I open a page or request an operation."
+          },
+          "path": "app/",
+          "source": {
+            "path": "app/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/app"
+          }
+        },
+        {
+          "title": {
+            "it": "Accesso",
+            "en": "Access check"
+          },
+          "description": {
+            "it": "La route verifica sessione ed ambito.",
+            "en": "The route checks session and scope."
+          },
+          "path": "app/api/patients/route.ts",
+          "source": {
+            "path": "app/api/patients/route.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/patients/route.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Servizio",
+            "en": "Service"
+          },
+          "description": {
+            "it": "Le regole cliniche restano nei servizi del dominio.",
+            "en": "Clinical rules stay inside domain services."
+          },
+          "path": "lib/domain/",
+          "source": {
+            "path": "lib/domain/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "app/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/app"
+        },
+        {
+          "path": "app/api/patients/route.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/patients/route.ts"
+        }
+      ],
+      "documents": [
+        {
+          "path": "ARCHITECTURE.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/ARCHITECTURE.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0123-official-web-ui-navigation-compositions.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0123-official-web-ui-navigation-compositions.md"
+        },
+        {
+          "path": "docs/adr/0010-openapi-spec-first-for-api-v1.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0010-openapi-spec-first-for-api-v1.md"
+        }
+      ],
+      "fileCount": 334
+    },
+    {
+      "id": "security",
+      "state": "main",
+      "code": "10",
+      "kind": "gate",
+      "title": {
+        "it": "Accessi e permessi",
+        "en": "Access and permissions"
+      },
+      "summary": {
+        "it": "Quali operazioni richiedono un ruolo preciso o una conferma con il PIN.",
+        "en": "Which actions require a specific role or PIN confirmation."
+      },
+      "what": {
+        "it": "I permessi dipendono dalla sessione e dal ruolo attivo. Per alcune operazioni serve anche il PIN. Campi cifrati, file di archivio e copie di sicurezza hanno protezioni diverse.",
+        "en": "Permissions depend on the session and active role. Some actions also require a PIN. Encrypted fields, archive files and backups have separate safeguards."
+      },
+      "how": {
+        "it": "In lib/security/ trovi i controlli sui permessi. Le decisioni di progetto indicano quando serve una conferma aggiuntiva.",
+        "en": "The permission checks are in lib/security/. The design decisions explain when you need to confirm an action again."
+      },
+      "paths": [
+        "lib/security/"
+      ],
+      "docs": [
+        "SECURITY.md",
+        "docs/data-at-rest-matrix.md"
+      ],
+      "adrs": [
+        "0097",
+        "0143"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "All’avvio MediFlow regola i permessi dei file SQLite dell’utente corrente. Esclude collegamenti simbolici, file di altri utenti e cartelle personalizzate. Questo controllo non cifra l’archivio.",
+            "en": "At startup MediFlow adjusts permissions on the current user’s SQLite files. It skips symbolic links, files belonging to other users and custom folders. This check does not encrypt the archive."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "Non è una verifica degli ACL Windows né una cifratura del database.",
+          "quoteEn": "It is neither a check of Windows ACLs nor database encryption."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Sessione",
+            "en": "Session"
+          },
+          "description": {
+            "it": "L’accesso deve essere ancora valido.",
+            "en": "The session must still be valid."
+          },
+          "path": "lib/security/",
+          "source": {
+            "path": "lib/security/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/security"
+          }
+        },
+        {
+          "title": {
+            "it": "Ruolo",
+            "en": "Role"
+          },
+          "description": {
+            "it": "Il ruolo attivo deve ammettere quell’azione.",
+            "en": "The active role must allow that action."
+          },
+          "path": "docs/adr/0097-active-role-session-and-step-up-authorization.md",
+          "source": {
+            "path": "docs/adr/0097-active-role-session-and-step-up-authorization.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0097-active-role-session-and-step-up-authorization.md"
+          }
+        },
+        {
+          "title": {
+            "it": "Protezione",
+            "en": "Protection"
+          },
+          "description": {
+            "it": "Si applicano i controlli sul campo e sul file.",
+            "en": "Field and file protections apply."
+          },
+          "path": "docs/data-at-rest-matrix.md",
+          "source": {
+            "path": "docs/data-at-rest-matrix.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/data-at-rest-matrix.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/security/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/security"
+        }
+      ],
+      "documents": [
+        {
+          "path": "SECURITY.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/SECURITY.md"
+        },
+        {
+          "path": "docs/data-at-rest-matrix.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/data-at-rest-matrix.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0097-active-role-session-and-step-up-authorization.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0097-active-role-session-and-step-up-authorization.md"
+        },
+        {
+          "path": "docs/adr/0143-strong-unlock-credential.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0143-strong-unlock-credential.md"
+        }
+      ],
+      "fileCount": 280
+    },
+    {
+      "id": "domain",
+      "state": "main",
+      "code": "11",
+      "kind": "slab",
+      "title": {
+        "it": "Regole di registrazione",
+        "en": "Saving changes"
+      },
+      "summary": {
+        "it": "Che cosa viene controllato prima di modificare una scheda.",
+        "en": "What MediFlow checks before changing a record."
+      },
+      "what": {
+        "it": "Prima di registrare una modifica, MediFlow verifica il paziente, la versione della scheda e i permessi necessari per quella specifica operazione.",
+        "en": "Before saving a change, MediFlow checks the patient, the record version and the permissions required for that operation."
+      },
+      "how": {
+        "it": "Le regole sono in lib/domain/. Il registro delle scritture specifica quali controlli deve superare ogni operazione.",
+        "en": "The rules live in lib/domain/. The list of write operations specifies the checks required for each one."
+      },
+      "paths": [
+        "lib/domain/",
+        "lib/domain/documents/dossier-import.ts"
+      ],
+      "docs": [
+        "docs/clinical-write-roster.md",
+        "ARCHITECTURE.md"
+      ],
+      "adrs": [
+        "0051",
+        "0086"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Le quattro funzioni esaminate generano proposte. Da sole non modificano diagnosi o terapie. La presenza di un servizio attivo sul computer non ne dimostra l’idoneità all’uso clinico.",
+            "en": "The four functions examined generate suggestions. They cannot change diagnoses or treatments on their own. A running local service is no evidence of clinical readiness."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "Nessuno dei percorsi applica diagnosi, terapie o altri dati clinici. Ollama e ATHENA/MLX sono provider locali assegnati a funzioni specifiche: non vi sono un provider generico o un ripiego silenzioso, e trovare un processo disponibile non equivale a dimostrarne la prontezza per l'uso clinico.",
+          "quoteEn": "None of the paths apply diagnoses, treatments or other clinical data. Ollama and ATHENA/MLX are local providers assigned to specific functions: there is no generic provider or silent fallback, and finding an available process does not demonstrate its readiness for clinical use."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Controllo",
+            "en": "Validate"
+          },
+          "description": {
+            "it": "Verifica dati e decisione esplicita.",
+            "en": "Checks the payload and explicit decision."
+          },
+          "path": "lib/domain/documents/dossier-import.ts",
+          "source": {
+            "path": "lib/domain/documents/dossier-import.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/dossier-import.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Autorizzazione",
+            "en": "Authorise"
+          },
+          "description": {
+            "it": "Applica il contratto previsto per quell’operazione.",
+            "en": "Enforces the contract for that operation."
+          },
+          "path": "lib/domain/",
+          "source": {
+            "path": "lib/domain/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain"
+          }
+        },
+        {
+          "title": {
+            "it": "Scrittura",
+            "en": "Record"
+          },
+          "description": {
+            "it": "Scrive con controlli di versione e riga di audit.",
+            "en": "Writes with version checks and an audit line."
+          },
+          "path": "docs/clinical-write-roster.md",
+          "source": {
+            "path": "docs/clinical-write-roster.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/clinical-write-roster.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/domain/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain"
+        },
+        {
+          "path": "lib/domain/documents/dossier-import.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/dossier-import.ts"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/clinical-write-roster.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/clinical-write-roster.md"
+        },
+        {
+          "path": "ARCHITECTURE.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/ARCHITECTURE.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0051-patient-import-decision-contract-between-review-and-persistence.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0051-patient-import-decision-contract-between-review-and-persistence.md"
+        },
+        {
+          "path": "docs/adr/0086-intelligent-scaffold-and-graded-automation-boundary.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0086-intelligent-scaffold-and-graded-automation-boundary.md"
+        }
+      ],
+      "fileCount": 137
+    },
+    {
+      "id": "database",
+      "state": "main",
+      "code": "12",
+      "kind": "store",
+      "title": {
+        "it": "Archivio sul computer",
+        "en": "Local archive"
+      },
+      "summary": {
+        "it": "Dove sono salvate le schede e come si aggiorna l’archivio.",
+        "en": "Where records are kept and how the archive is updated."
+      },
+      "what": {
+        "it": "L’archivio è un file SQLite sul computer. Prima di aprirlo o aggiornarlo, MediFlow controlla il file, i dati rimasti da operazioni precedenti e la possibilità di ripristinare la versione precedente.",
+        "en": "The archive is a SQLite file on your computer. Before opening or upgrading it, MediFlow checks the file, data left by earlier operations and whether the previous version can be restored."
+      },
+      "how": {
+        "it": "Drizzle descrive la struttura dei dati. Quando apri l’archivio, MediFlow controlla la versione dello schema SQLite.",
+        "en": "Drizzle describes the data structure. When you open the archive, MediFlow checks the SQLite schema version."
+      },
+      "paths": [
+        "lib/db-server.ts",
+        "lib/schema.ts",
+        "lib/sqlite-schema-open.ts",
+        "lib/sqlite-schema.ts",
+        "drizzle/"
+      ],
+      "docs": [
+        "docs/backup-restore-drill.md"
+      ],
+      "adrs": [
+        "0080",
+        "0138",
+        "0144-archive"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "I file SQL storici restano per consultazione. MediFlow non li esegue all’avvio. Servono prove separate per il ripristino e per il passaggio a una nuova versione.",
+            "en": "The old SQL files are kept for reference. MediFlow does not run them at startup. Restoring and upgrading the archive require separate tests."
+          },
+          "source": {
+            "path": "docs/adr/0080-serialize-sqlite-schema-guards-at-bootstrap.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0080-serialize-sqlite-schema-guards-at-bootstrap.md"
+          },
+          "quote": "I file `drizzle/*.sql` restano artefatti storici e non vengono replayati al runtime.",
+          "quoteEn": "The `drizzle/*.sql` files remain historical artefacts and are not replayed at runtime."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Apertura",
+            "en": "Open"
+          },
+          "description": {
+            "it": "Controlla archivio, residui e permessi.",
+            "en": "Checks the archive, leftovers and permissions."
+          },
+          "path": "lib/sqlite-schema-open.ts",
+          "source": {
+            "path": "lib/sqlite-schema-open.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/sqlite-schema-open.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Aggiornamento",
+            "en": "Upgrade"
+          },
+          "description": {
+            "it": "Aggiorna lo schema lungo un percorso versionato.",
+            "en": "Updates the schema along a versioned path."
+          },
+          "path": "lib/sqlite-schema.ts",
+          "source": {
+            "path": "lib/sqlite-schema.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/sqlite-schema.ts"
+          }
+        },
+        {
+          "title": {
+            "it": "Salvataggio",
+            "en": "Persist"
+          },
+          "description": {
+            "it": "Conserva dati clinici e registro delle operazioni.",
+            "en": "Stores clinical data and the operation log."
+          },
+          "path": "lib/db-server.ts",
+          "source": {
+            "path": "lib/db-server.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/db-server.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/db-server.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/db-server.ts"
+        },
+        {
+          "path": "lib/schema.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/schema.ts"
+        },
+        {
+          "path": "lib/sqlite-schema-open.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/sqlite-schema-open.ts"
+        },
+        {
+          "path": "lib/sqlite-schema.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/sqlite-schema.ts"
+        },
+        {
+          "path": "drizzle/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/drizzle"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/backup-restore-drill.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/backup-restore-drill.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0080-serialize-sqlite-schema-guards-at-bootstrap.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0080-serialize-sqlite-schema-guards-at-bootstrap.md"
+        },
+        {
+          "path": "docs/adr/0138-explicit-data-directory-bootstrap.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0138-explicit-data-directory-bootstrap.md"
+        },
+        {
+          "path": "docs/adr/0144-archive-generation.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0144-archive-generation.md"
+        }
+      ],
+      "fileCount": 47
+    },
+    {
+      "id": "backup",
+      "state": "main",
+      "code": "13",
+      "kind": "store",
+      "title": {
+        "it": "Copie di sicurezza",
+        "en": "Backups"
+      },
+      "summary": {
+        "it": "Come preparare una copia cifrata e verificare che sia possibile ripristinarla.",
+        "en": "How to create an encrypted backup and test a restore."
+      },
+      "what": {
+        "it": "La copia completa comprende l’archivio, gli account e le chiavi protette. Per riaprirla servono il kit di recupero e la chiave su carta, conservata separatamente.",
+        "en": "A full backup includes the archive, accounts and protected keys. To reopen it, you need the recovery kit and the printed key, kept separately."
+      },
+      "how": {
+        "it": "Il server prepara una copia temporanea. Il browser la cifra a blocchi e salva il file. Dalla stessa schermata puoi programmare le copie automatiche.",
+        "en": "The server prepares a temporary copy. The browser encrypts it in blocks and saves the file. You can schedule automatic backups on the same screen."
+      },
+      "paths": [
+        "app/settings/backup/",
+        "lib/recovery-backup-server.ts",
+        "components/recovery-backup-download.ts",
+        "components/recovery-backup-ui.tsx"
+      ],
+      "docs": [
+        "docs/backup-restore-drill.md"
+      ],
+      "adrs": [
+        "0138"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Una volta verificata la cifratura, resta da provare il ripristino. MediFlow te lo ricorda a fine salvataggio.",
+            "en": "Once encryption has been checked, you still need to try restoring the backup. MediFlow reminds you when the file has been saved."
+          },
+          "source": {
+            "path": "components/recovery-backup-ui.tsx",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-ui.tsx"
+          },
+          "quote": "Non è ancora stato provato un ripristino",
+          "quoteEn": "A restore has not been tried yet"
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Salvataggio",
+            "en": "Save"
+          },
+          "description": {
+            "it": "Scrive il file dove scegli tu.",
+            "en": "Writes the file wherever you choose."
+          },
+          "path": "components/recovery-backup-download.ts",
+          "source": {
+            "path": "components/recovery-backup-download.ts",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-download.ts"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "app/settings/backup/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/app/settings/backup"
+        },
+        {
+          "path": "lib/recovery-backup-server.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/recovery-backup-server.ts"
+        },
+        {
+          "path": "components/recovery-backup-download.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-download.ts"
+        },
+        {
+          "path": "components/recovery-backup-ui.tsx",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-ui.tsx"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/backup-restore-drill.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/backup-restore-drill.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0138-explicit-data-directory-bootstrap.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0138-explicit-data-directory-bootstrap.md"
+        }
+      ],
+      "fileCount": 4
+    },
+    {
+      "id": "reference",
+      "state": "main",
+      "code": "14",
+      "kind": "store",
+      "title": {
+        "it": "Repertori",
+        "en": "Reference data"
+      },
+      "summary": {
+        "it": "Dove cercare farmaci e codici e controllare la data di aggiornamento.",
+        "en": "Where to look up medicines, codes and update dates."
+      },
+      "what": {
+        "it": "I cataloghi indicano la fonte e aiutano a trovare la voce da usare. La scelta clinica spetta a chi compila la scheda.",
+        "en": "The catalogues identify their sources and help you find an item. The clinician chooses what to enter in the record."
+      },
+      "how": {
+        "it": "In lib/reference-data trovi il codice per importare i cataloghi, cercare le voci e leggerne la provenienza.",
+        "en": "The code in lib/reference-data imports catalogues, searches entries and reads their source information."
+      },
+      "paths": [
+        "lib/reference-data/"
+      ],
+      "docs": [
+        "docs/known-limitations.md"
+      ],
+      "adrs": [
+        "0125",
+        "0133"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Nei dati AIFA mancano il prezzo e la fascia di rimborsabilità. Le prove con dati inventati non verificano che il catalogo reale sia stato importato per intero.",
+            "en": "The AIFA data lacks the reimbursement category and price. Tests with fictional data cannot establish whether the full live catalogue was imported."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "Le prove sintetiche non attestano l'acquisizione dell'intero feed live.",
+          "quoteEn": "Synthetic tests do not attest acquisition of the entire live feed."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Fonte",
+            "en": "Source"
+          },
+          "description": {
+            "it": "Ogni catalogo dichiara origine e versione.",
+            "en": "Every catalogue states its origin and version."
+          },
+          "path": "lib/reference-data/",
+          "source": {
+            "path": "lib/reference-data/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/reference-data"
+          }
+        },
+        {
+          "title": {
+            "it": "Aggiornamento",
+            "en": "Explicit update"
+          },
+          "description": {
+            "it": "Scarica da AIFA solo con consenso esplicito.",
+            "en": "Downloads from AIFA only with explicit consent."
+          },
+          "path": "docs/adr/0125-explicit-aifa-catalog-download.md",
+          "source": {
+            "path": "docs/adr/0125-explicit-aifa-catalog-download.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0125-explicit-aifa-catalog-download.md"
+          }
+        },
+        {
+          "title": {
+            "it": "Ricerca",
+            "en": "Lookup"
+          },
+          "description": {
+            "it": "Aiuta a scegliere la voce, non decide al posto del medico.",
+            "en": "Helps pick an entry; never decides for the clinician."
+          },
+          "path": "lib/reference-data/",
+          "source": {
+            "path": "lib/reference-data/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/reference-data"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "lib/reference-data/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/lib/reference-data"
+        }
+      ],
+      "documents": [
+        {
+          "path": "docs/known-limitations.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0125-explicit-aifa-catalog-download.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0125-explicit-aifa-catalog-download.md"
+        },
+        {
+          "path": "docs/adr/0133-local-prosthetics-catalog-import.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0133-local-prosthetics-catalog-import.md"
+        }
+      ],
+      "fileCount": 46
+    },
+    {
+      "id": "tests",
+      "state": "main",
+      "code": "15",
+      "kind": "cards",
+      "title": {
+        "it": "Prove sul codice",
+        "en": "Software tests"
+      },
+      "summary": {
+        "it": "Quali operazioni vengono provate con dati inventati.",
+        "en": "Which operations are tested with sample data."
+      },
+      "what": {
+        "it": "Le prove automatiche verificano anche che MediFlow rifiuti le operazioni vietate. Per conoscere l’esito di una prova serve il risultato relativo alla versione che ti interessa.",
+        "en": "Automated tests also check that MediFlow rejects unauthorised actions. Look up the results for the version you are using to see which tests passed."
+      },
+      "how": {
+        "it": "Playwright ripete le azioni nel browser. Altre prove controllano le singole funzioni e verificano che il codice rispetti i limiti di accesso.",
+        "en": "Playwright repeats actions in the browser. Other tests check individual functions and access restrictions in the code."
+      },
+      "paths": [
+        "e2e/",
+        "scripts/",
+        "lib/domain/documents/dossier-import.test.ts"
+      ],
+      "docs": [
+        "CONTRIBUTING.md",
+        "docs/development-usage.md"
+      ],
+      "adrs": [
+        "0130"
+      ],
+      "conditions": [
+        {
+          "text": {
+            "it": "Per questa serie di prove mancano misure dell’accuratezza del riconoscimento del testo, della qualità dei modelli e della velocità. I controlli locali coprono solo una parte delle prove previste per la versione.",
+            "en": "These tests do not measure text recognition accuracy, model quality or speed. Local checks cover only part of the test suite for this version."
+          },
+          "source": {
+            "path": "docs/known-limitations.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+          },
+          "quote": "Non è registrato un benchmark per accuratezza OCR, qualità dei provider, latenza o throughput. I test locali dei contratti non consentono quindi di dichiarare prestazioni e non sostituiscono la suite finale sulla revisione esatta.",
+          "quoteEn": "No benchmark is recorded for OCR accuracy, provider quality, latency or throughput. Local contract tests therefore do not support performance claims and do not replace the final suite at the exact revision."
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "it": "Condizioni",
+            "en": "Conditions"
+          },
+          "description": {
+            "it": "Si fissa prima il comportamento atteso.",
+            "en": "Expected behaviour is written down first."
+          },
+          "path": "CONTRIBUTING.md",
+          "source": {
+            "path": "CONTRIBUTING.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/CONTRIBUTING.md"
+          }
+        },
+        {
+          "title": {
+            "it": "Esecuzione",
+            "en": "Execution"
+          },
+          "description": {
+            "it": "Tutto gira su archivi isolati e dati inventati.",
+            "en": "Everything runs on isolated archives and invented data."
+          },
+          "path": "e2e/",
+          "source": {
+            "path": "e2e/",
+            "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/e2e"
+          }
+        },
+        {
+          "title": {
+            "it": "Esito",
+            "en": "Evidence"
+          },
+          "description": {
+            "it": "Ogni prova vale per la revisione e l’ambiente dichiarati.",
+            "en": "Each result holds only for the named revision and environment."
+          },
+          "path": "docs/development-usage.md",
+          "source": {
+            "path": "docs/development-usage.md",
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/development-usage.md"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "path": "e2e/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/e2e"
+        },
+        {
+          "path": "scripts/",
+          "url": "https://github.com/Wulfgardr/mediflow/tree/65d0dd070a702a595f80a21235378882b40d2cf0/scripts"
+        },
+        {
+          "path": "lib/domain/documents/dossier-import.test.ts",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/dossier-import.test.ts"
+        }
+      ],
+      "documents": [
+        {
+          "path": "CONTRIBUTING.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/CONTRIBUTING.md"
+        },
+        {
+          "path": "docs/development-usage.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/development-usage.md"
+        }
+      ],
+      "decisions": [
+        {
+          "path": "docs/adr/0130-node-test-data-dir-preflight.md",
+          "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/adr/0130-node-test-data-dir-preflight.md"
+        }
+      ],
+      "fileCount": 780
+    }
+  ],
+  "flows": [
+    {
+      "id": "entry",
+      "title": {
+        "it": "Quando si registra la visita?",
+        "en": "When is a visit saved?"
+      },
+      "note": {
+        "it": "Finché non confermi, la visita resta in bozza.",
+        "en": "Until you confirm, the entry is a draft."
+      },
+      "nodes": [
+        {
+          "node": "components",
+          "ink": "draft",
+          "title": {
+            "it": "La bozza",
+            "en": "The draft"
+          },
+          "text": {
+            "it": "Scrivi nella scheda e rileggi il testo. Se serve, puoi ancora correggerlo.",
+            "en": "Write the note in the record and read it back. You can still edit it."
+          },
+          "source": {
+            "path": "components/patient-entry-composer.tsx",
+            "lines": [
+              594,
+              606
+            ],
+            "proof": "await db.entries.add({",
+            "fragment": [
+              "            setUploadProgress('Salvataggio voce diario...');",
+              "",
+              "            if (structured) {",
+              "                if (!await commitStructured(entryId, normalizedContent, attachmentIds)) return;",
+              "            } else await db.entries.add({",
+              "                id: entryId,",
+              "                patientId: id,",
+              "                type,",
+              "                title: ENTRY_TITLES[type],",
+              "                date: new Date(instant),",
+              "                content: normalizedContent,",
+              "                setting,",
+              "                attachments: attachmentIds,"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/patient-entry-composer.tsx#L594-L606"
+          }
+        },
+        {
+          "node": "security",
+          "ink": "draft",
+          "title": {
+            "it": "La conferma",
+            "en": "Confirmation"
+          },
+          "text": {
+            "it": "Quando confermi, il browser cifra i campi protetti e li invia al computer che ospita MediFlow.",
+            "en": "When you confirm, the browser encrypts the protected fields and sends them to the computer running MediFlow."
+          },
+          "source": {
+            "path": "lib/db.ts",
+            "lines": [
+              483,
+              498
+            ],
+            "proof": "await this.encryptItem(item)",
+            "fragment": [
+              "        const encryptedItem = await this.encryptItem(item);",
+              "        assertCurrent();",
+              "        // attachment creation time remains owned by the host.",
+              "        if (this.tableName === 'attachments') {",
+              "            delete encryptedItem.createdAt;",
+              "            delete encryptedItem.currentness;",
+              "        }",
+              "        const request = fetch(this.endpoint, {",
+              "            method: 'POST',",
+              "            headers: { 'Content-Type': 'application/json', ...(context ? {",
+              "                'X-MediFlow-Patient-Create-Mode': 'fixed-preview-v1',",
+              "                'X-MediFlow-Patient-Create-Context': context.nonce,",
+              "                'X-MediFlow-Patient-Create-Target': context.ambulatoryId,",
+              "            } : {}) },",
+              "            ...(signal ? { signal } : {}),",
+              "            body: JSON.stringify(collection ? { ...encryptedItem, expectedCollection: collection.expected(), closes: options?.closes?.map(({ id, version }) => ({ id, version })) } : encryptedItem)"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/db.ts#L483-L498"
+          }
+        },
+        {
+          "node": "routes",
+          "ink": "draft",
+          "title": {
+            "it": "La sessione",
+            "en": "Session check"
+          },
+          "text": {
+            "it": "MediFlow controlla che la sessione sia valida e che tu stia usando l’archivio giusto.",
+            "en": "MediFlow checks your session and makes sure you are using the right archive."
+          },
+          "stop": {
+            "it": "Se la sessione è scaduta, il diario resta invariato.",
+            "en": "If the session has expired, the diary stays unchanged."
+          },
+          "source": {
+            "path": "app/api/entries/route.ts",
+            "lines": [
+              67,
+              87
+            ],
+            "proof": "if (!session) return unauthorizedResponse();",
+            "fragment": [
+              "export async function POST(request: Request) {",
+              "    const session = await requireSession();",
+              "    if (!session) return unauthorizedResponse();",
+              "    const archiveDenial = archiveWriteRequestDenial(request, session);",
+              "    if (archiveDenial) return archiveDenial;",
+              "",
+              "    try {",
+              "        const parsed = await readEntryJsonObject(request);",
+              "        if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: parsed.status });",
+              "        const patientId = typeof parsed.body.patientId === 'string' ? parsed.body.patientId.trim() : '';",
+              "        const prepared = prepareEntryCreate(parsed.body, 'web', patientId);",
+              "        if (!prepared.ok) return NextResponse.json({ error: prepared.error }, { status: 400 });",
+              "        const sealedError = rejectUnsealedV1Write('entries', parsed.body);",
+              "        if (sealedError) return sealedError;",
+              "        const context = auditContextFromSession(session);",
+              "        const result = createEntryOperation({ patientId, id: prepared.id, values: prepared.values,",
+              "            changedFields: prepared.changedFields, mode: 'web', audit: {",
+              "                archiveGeneration: context.archiveGeneration, actorType: context.actorType, actorRef: context.actorRef, sourceSurface: context.sourceSurface,",
+              "                requestId: requestIdFromRequest(request), flags: [`auth:${context.authContext}`],",
+              "            } });",
+              "        return NextResponse.json(result.value, { status: result.status });"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/entries/route.ts#L67-L87"
+          }
+        },
+        {
+          "node": "database",
+          "ink": "recorded",
+          "title": {
+            "it": "La voce nel diario",
+            "en": "The diary entry"
+          },
+          "text": {
+            "it": "MediFlow registra la voce insieme al nome di chi l’ha scritta. Se una delle due operazioni fallisce, annulla anche l’altra.",
+            "en": "MediFlow saves the note and its author together. If either step fails, it rolls both back."
+          },
+          "source": {
+            "path": "lib/entry-write-operation.ts",
+            "lines": [
+              78,
+              140
+            ],
+            "proof": "eventType: 'entry.created'",
+            "fragment": [
+              "export function createEntryOperation(input: CreateInput): Result {",
+              "    return dbServer.transaction((tx) => createEntryOperationInTransaction(tx, input), { behavior: 'immediate' });",
+              "}",
+              "",
+              "export function createEntryWithFollowUpOperation(input: CreateInput, followUp: CheckupCreateInput): Result {",
+              "    const flag = `entry-create:follow-up:${createHash('sha256').update(followUp.checkupId).digest('base64url')}`;",
+              "    const entry = { ...input, audit: { ...input.audit, flags: [...input.audit.flags, flag] } };",
+              "    try {",
+              "        return dbServer.transaction((tx): Result => {",
+              "            const visit = createEntryOperationInTransaction(tx, entry);",
+              "            if (visit.status >= 400) return visit;",
+              "            const checkup = createCheckupOperationInTransaction(tx, followUp);",
+              "            if (checkup.status !== visit.status) tx.rollback();",
+              "            return { status: visit.status, value: { ...visit.value, followUp: checkup.value } };",
+              "        }, { behavior: 'immediate' });",
+              "    } catch (error) {",
+              "        if (!(error instanceof TransactionRollbackError)) throw error;",
+              "        return { status: 409, value: { code: 'ENTRY_FOLLOW_UP_CONFLICT', error: 'Visit or follow-up already exists with different content' } };",
+              "    }",
+              "}",
+              "",
+              "export function createEntryOperationInTransaction(tx: Tx, input: CreateInput): Result {",
+              "    const denial = input.authorizeCommit?.(tx);",
+              "    if (denial) return denial;",
+              "    if (input.id.startsWith('dx1.') || input.values.id.startsWith('dx1.')) return protectedDecision;",
+              "    if (input.values.type === 'scale' && (input.values.patientId !== input.patientId || input.values.id !== input.id)) {",
+              "        return { status: 409, value: { code: 'SCALE_IDEMPOTENCY_CONFLICT', error: 'Identificativo o paziente incoerente con la richiesta.' } };",
+              "    }",
+              "    if (input.mode === 'network' && !networkScopeContains(tx, input.patientId, input.scopeAmbulatoryId!)) {",
+              "        return { status: 404, value: { error: 'Not found',",
+              "            ...(input.values.type === 'scale' ? { code: 'SCALE_PATIENT_INACTIVE' } : {}) } };",
+              "    }",
+              "    const parent = activeParent(tx, input.patientId);",
+              "    if (input.values.type === 'scale' && parent?.archived !== false) {",
+              "        return { status: 409, value: { code: 'SCALE_PATIENT_INACTIVE',",
+              "            error: 'Paziente archiviato o rimosso. Punteggio non registrato.' } };",
+              "    }",
+              "    if (!parent) {",
+              "        return { status: 404, value: { error: input.mode === 'network' ? 'Not found' : 'Patient not found' } };",
+              "    }",
+              "",
+              "    const existing = tx.select().from(entries).where(eq(entries.id, input.id)).get();",
+              "    if (existing) {",
+              "        if ((input.mode === 'network' || input.values.type === 'scale') && existing.deletedAt === null",
+              "            && isDeepStrictEqual(createdContent(existing), createdContent(input.values))",
+              "            && input.audit.flags.find(isFollowUpFlag) === createdFollowUpFlag(tx, existing.id)) {",
+              "            return { status: 200, value: { id: existing.id, version: existing.version, idempotent: true } };",
+              "        }",
+              "        return { status: 409, value: { ...(input.values.type === 'scale' ? { code: 'SCALE_IDEMPOTENCY_CONFLICT' } : {}), error: input.mode === 'network'",
+              "            ? 'Network diary create id already exists with different content' : 'Conflict' } };",
+              "    }",
+              "",
+              "    const recordedBy = entryOperator(tx, input.audit);",
+              "    const inserted = tx.insert(entries).values({ ...input.values, recordedBy }).run();",
+              "    if (inserted.changes !== 1) throw new Error('Entry create did not write exactly one row');",
+              "    writeAuditEventInTransaction(tx, {",
+              "        eventType: 'entry.created', outcome: 'success',",
+              "        archiveGeneration: input.audit.archiveGeneration, actorType: input.audit.actorType, actorRef: input.audit.actorRef,",
+              "        subjectType: 'entry', subjectRef: input.id,",
+              "        sourceSurface: input.audit.sourceSurface, agentProvenance: input.audit.agentProvenance, requestId: input.audit.requestId,",
+              "        redactedMetadata: { changedFields: input.changedFields, resourceVersion: 1, flags: input.audit.flags },",
+              "    });",
+              "    return { status: 201, value: { id: input.id, version: 1 } };"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/entry-write-operation.ts#L78-L140"
+          }
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "title": {
+        "it": "Se rivedo un referto, la scheda cambia?",
+        "en": "Does reviewing a report change the record?"
+      },
+      "note": {
+        "it": "Puoi salvare la revisione e decidere più tardi se aggiornare la scheda.",
+        "en": "You can save the review and decide later whether to update the record."
+      },
+      "nodes": [
+        {
+          "node": "documents",
+          "ink": "proposal",
+          "title": {
+            "it": "Il referto",
+            "en": "The report"
+          },
+          "text": {
+            "it": "MediFlow legge il file sul computer. I dati che ne ricava compaiono fra le proposte da rivedere.",
+            "en": "MediFlow reads the file on your computer. The items it extracts appear as suggestions for review."
+          },
+          "source": {
+            "path": "lib/domain/documents/dossier-import.ts",
+            "lines": [
+              780,
+              787
+            ],
+            "proof": "decision: 'pending'",
+            "fragment": [
+              "    const entry = entryKindForClass(routed.classification);",
+              "    const fullText = input.text.trim();",
+              "    if (fullText) {",
+              "        const values: DossierFactValues = { title: entry.title, date, text: '', textSource: 'document' };",
+              "        facts.push({ factId: dossierFactId(entry.kind, 0, 0, { title: entry.title }), kind: entry.kind, origin: 'parser:document',",
+              "            evidence: null, negated: false, values, decision: 'pending' });",
+              "    }",
+              "    return { facts: dedupeFactIds(facts), classification: routed.classification };"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/domain/documents/dossier-import.ts#L780-L787"
+          }
+        },
+        {
+          "node": "review",
+          "ink": "draft",
+          "title": {
+            "it": "La revisione",
+            "en": "Your review"
+          },
+          "text": {
+            "it": "Confronta ogni proposta con il referto. Anche se l’accetti e salvi la revisione, la scheda resta invariata.",
+            "en": "Compare each suggestion with the report. Accepting it and saving the review leaves the record unchanged."
+          },
+          "action": {
+            "it": "Applica alla scheda",
+            "en": "Apply to record"
+          },
+          "source": {
+            "path": "components/dossier-import-panel.tsx",
+            "lines": [
+              1048,
+              1092
+            ],
+            "proof": "Accetta",
+            "fragment": [
+              "                            <select {...tooltipProps(\"Scegli come trattare questa voce\")} id={`${ids}-${fact.factId}-decision`} value={fact.decision} disabled={locked}",
+              "                                onChange={(event) => { const decision = event.currentTarget.value as DossierFact['decision']; updateFact(fact.factId, (item) => decideByPhysician(item, decision)); }}>",
+              "                                <option value=\"pending\">Da decidere</option>",
+              "                                <option value=\"accepted\">{proposedCode",
+              "                                    ? selectedDocumentCode ? 'Accetta con il codice del documento'",
+              "                                        : fact.values.code ? 'Accetta con codice ICD-11' : 'Accetta diagnosi senza codice'",
+              "                                    : 'Accetta'}</option>",
+              "                                <option value=\"rejected\">Rifiuta</option><option value=\"already_present\">Già in scheda, non scrivere</option>",
+              "                            </select>",
+              "                            {canReopenDossierFact(record, fact) ? <button type=\"button\" className=\"mf-button-text\" disabled={busy}",
+              "                                onClick={() => updateFact(fact.factId, item => decideByPhysician(item, 'pending'))}>",
+              "                                Ho controllato la scheda. Riporta tra le voci da decidere",
+              "                            </button> : null}",
+              "                            {fact.decidedBy ? <small data-testid=\"dossier-fact-decided-by\">Da «Accetta il verificato»{fact.note ? `: ${fact.note}` : '.'}</small> : null}",
+              "                        </td>",
+              "                    </tr>;",
+              "                })}</tbody>",
+              "            </table> : null}",
+              "            {document.residual.length ? <details className={styles.disclosure} data-testid=\"dossier-residual\" open={unreadRows > 0}>",
+              "                <summary>{unreadRows ? `${formatCountLabel(unreadRows, 'riga di esame non letta', 'righe di esame non lette')} · ` : ''}Testo non strutturato: {formatCountLabel(document.residual.length, 'segmento', 'segmenti')} senza proposta</summary>",
+              "                {!record.cda ? <p className={styles.muted}>Questi passaggi restano nel testo conservato. Aggiungi un’informazione se contengono dati utili, poi conferma il residuo.</p> : null}",
+              "                <dl>{[...document.residual].sort((left, right) => Number(right.unreadRow) - Number(left.unreadRow)).map((segment) => <div key={`${segment.unit}-${segment.start}`}><dt>{segment.unreadRow ? 'Riga non letta' : `Unità ${segment.unit}`}</dt>",
+              "                    <dd><PrivacyBlur>{segment.excerpt}</PrivacyBlur></dd></div>)}</dl>",
+              "            </details> : null}",
+              "            {!record.cda ? <div className={styles.actions}>",
+              "                <label htmlFor={`${ids}-new-kind`}>Aggiungi un’informazione omessa</label>",
+              "                <select {...tooltipProps(\"Scegli il tipo di dato da aggiungere\")} id={`${ids}-new-kind`} value={newKind} disabled={busy} onChange={(event) => setNewKind(event.currentTarget.value as DossierFactKind)}>",
+              "                    {(Object.keys(DOSSIER_FACT_KIND_LABELS) as DossierFactKind[]).map((kind) => <option key={kind} value={kind}>{DOSSIER_FACT_KIND_LABELS[kind]}</option>)}",
+              "                </select>",
+              "                <button {...tooltipProps(\"Inserisci una voce nella revisione\")} type=\"button\" className=\"mf-button-secondary\" disabled={busy} onClick={() => setDraft((current) => ({ ...current,",
+              "                    facts: [...current.facts, createManualDossierFact(newKind, { ...Object.fromEntries(FIELDS[newKind].map((field) => [field.name, ''])), ...DEFAULT_VALUES[newKind] }, crypto.randomUUID())] }))}>Aggiungi</button>",
+              "            </div> : null}",
+              "            <label className={styles.consent}>",
+              "                <input {...tooltipProps(\"Conferma la verifica del testo residuo\")} type=\"checkbox\" checked={draft.residualReview.state === 'acknowledged'} disabled={busy}",
+              "                    onChange={(event) => { const checked = event.currentTarget.checked; setDraft((current) => ({ ...current, residualReview: checked ? { state: 'acknowledged', at: new Date().toISOString() } : { state: 'pending' } })); }} />",
+              "                <span>Ho letto il testo e le pagine non lette: ciò che non è strutturato resta nel documento e nel testo conservato.</span>",
+              "            </label>",
+              "            <div className={styles.actions}>",
+              "                <button {...tooltipProps(\"Conserva le decisioni per riprenderle\")} type=\"button\" className=\"mf-button-secondary\" disabled={!dirty || busy}",
+              "                    onClick={() => { void onSave((fresh) => ({ ...fresh, facts: draft.facts, residualReview: draft.residualReview, documentDate: draft.documentDate })); }}>Salva revisione</button>",
+              "                <button {...tooltipProps(\"Scrivi in scheda le voci accettate\")} type=\"button\" className=\"mf-button-primary\" disabled={dirty || busy || acquisition?.state === 'failed' || acceptedReady === 0 || document.coverage.gaps.includes('identity_conflict')} onClick={() => { void onApply(); }}>",
+              "                    Applica {formatCountLabel(acceptedReady, 'fatto accettato', 'fatti accettati')}",
+              "                </button>",
+              "            </div>",
+              "            {dirty ? <p className={styles.muted}>Salva la revisione prima di applicare.</p> : null}"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/dossier-import-panel.tsx#L1048-L1092"
+          }
+        },
+        {
+          "node": "domain",
+          "ink": "draft",
+          "title": {
+            "it": "Il controllo del testo",
+            "en": "Source check"
+          },
+          "text": {
+            "it": "Prima di scrivere, MediFlow ricontrolla il paziente, il documento e la versione del testo.",
+            "en": "Before saving, MediFlow checks the patient, the document and the text version again."
+          },
+          "stop": {
+            "it": "Se non riesce a verificare il testo, si ferma e ti avvisa.",
+            "en": "If it cannot verify the text, it stops and tells you."
+          },
+          "source": {
+            "path": "lib/document-dossier-session.ts",
+            "lines": [
+              1408,
+              1430
+            ],
+            "proof": "Testo del documento non verificabile: voce non scritta.",
+            "fragment": [
+              "            guard();",
+              "            const freshFact = fresh?.record.facts.find((item) => item.factId === factId);",
+              "            return Boolean(fresh && sameAdmittedSource(fresh) && linked && !evaluateDossierRecordIdentity(fresh.record, linked, await ports.physicianTaxCode?.(signal)).blocking",
+              "                && freshFact && canProcess(fresh.record, freshFact, 'send') && await manualSection(freshFact) && hasWriteClaim(fresh.record, activeClaim)",
+              "                && dossierFactFingerprint(freshFact) === activeClaim.factFingerprint && freshFact.decision === 'accepted'",
+              "                && preservationIsCurrent(fresh.record, fresh.attachment.currentness?.sourceRef));",
+              "        };",
+              "        let write: WriteResult | 'unauthorized';",
+              "        if (codeTarget) {",
+              "            write = await applyPatientCode(ports, attachmentId, doc.record.source.fileName, patientId, fact, signal, guard, authorize);",
+              "        } else {",
+              "            const text = verifiedText(doc.record);",
+              "            const spec = recordFor(fact, patientId, attachmentId, ports.now(), text)!;",
+              "            let presence;",
+              "            if (fact.kind === 'therapy') {",
+              "                const current = await ports.currentRecords(patientId, signal);",
+              "                guard();",
+              "                presence = currentPresence(fact, factId, { ...current, therapies: current.therapies.filter(row => row.id !== activeClaim.recordId",
+              "                    && (row.status === 'active' && fact.values.status === 'active' || sameDay(row.startDate, fact.values.startDate) && sameDosage(row.dosage, fact.values.dosage))) });",
+              "            }",
+              "            write = presence ? { outcome: presence.status, detail: presence.detail } : fact.values.textSource === 'document' && !text",
+              "                ? { outcome: 'failed', detail: 'Testo del documento non verificabile: voce non scritta.' }",
+              "                : await writeIdempotent(ports, spec, activeClaim.recordId!, patientId, signal, guard, authorize);"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/document-dossier-session.ts#L1408-L1430"
+          }
+        },
+        {
+          "node": "database",
+          "ink": "recorded",
+          "title": {
+            "it": "La fonte",
+            "en": "The source"
+          },
+          "text": {
+            "it": "La voce nel diario conserva il collegamento al referto. Puoi riaprirlo da lì.",
+            "en": "The diary entry links back to the report so you can open it again."
+          },
+          "source": {
+            "path": "lib/document-dossier-session.ts",
+            "lines": [
+              1170,
+              1177
+            ],
+            "proof": "attachments: [attachmentId]",
+            "fragment": [
+              "                : v.textSource === 'document' ? documentText ?? ''",
+              "                    : v.textSource === 'prepared' ? [v.text, v.preparedNotes, 'Sintesi da estrazione preparata; il testo completo resta nell’allegato.'].filter(Boolean).join('\\n\\n') : v.text;",
+              "            const content = qualifiers ? `${qualifiers}\\n\\n${body}` : body;",
+              "            const record = { ...base, type: entryType(fact.kind), date: dateIso(v.date), title, content,",
+              "                attachments: [attachmentId], metadata: { dossier: { factRef: dossierFactRef(attachmentId, fact.factId), kind: fact.kind,",
+              "                    ...(fact.cdaEvidence ? { cdaEvidence: fact.cdaEvidence } : {}) } },",
+              "                createdAt: now, updatedAt: now };",
+              "            return { table: 'entries', record, matches: payloadMatcher({ patientId: 'exact', type: 'exact', date: 'day', title: 'text', content: 'exact', attachments: 'list', metadata: 'factRef' }, record) };"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/document-dossier-session.ts#L1170-L1177"
+          }
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "title": {
+        "it": "Dov’è la nota scritta a domicilio?",
+        "en": "Where is the note from a home visit?"
+      },
+      "note": {
+        "it": "All’inizio resta sull’iPhone. Al rientro puoi verificare la registrazione sul Mac. Questa funzione è in prova.",
+        "en": "At first, the note stays on your iPhone. When you return, you can check that it was saved on the Mac. This feature is in testing."
+      },
+      "nodes": [
+        {
+          "node": "native",
+          "ink": "draft",
+          "title": {
+            "it": "Prima di uscire",
+            "en": "Before you leave"
+          },
+          "text": {
+            "it": "Prepari sull’iPhone una copia cifrata della scheda.",
+            "en": "Save an encrypted copy of the record on your iPhone."
+          },
+          "source": {
+            "path": "native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift",
+            "lines": [
+              99,
+              142
+            ],
+            "proof": "func prepare(patientID: String",
+            "fragment": [
+              "    func prepare(patientID: String, online: any MobileVisitOnlineReading, consent: Bool) async {",
+              "        guard consent, !isBusy else { return }",
+              "        let ticket = epoch",
+              "        let opening = openings",
+              "        activity = .preparing",
+              "        defer { if ticket == epoch { activity = nil } }",
+              "        do {",
+              "            let dossier = try await online.acquire(patientID: patientID, forImport: false)",
+              "            guard ticket == epoch, !Task.isCancelled else { return }",
+              "            guard dossier.context.patientID == patientID, dossier.isReadable(at: now(), lastOpenedAt: dossier.acquiredAt) else {",
+              "                throw MobileVisitError.invalidContext",
+              "            }",
+              "            let localKey: SymmetricKey",
+              "            if let key { localKey = key }",
+              "            else { localKey = try await unlocker.unlock(createIfMissing: !store.exists) }",
+              "            guard ticket == epoch, !Task.isCancelled else { return }",
+              "            var saved = try store.read(key: localKey)",
+              "            let preparedID: UUID",
+              "            let visits = saved.indices.filter { saved[$0].dossier.context == dossier.context }",
+              "            guard !visits.contains(where: { saved[$0].pending }) else { throw MobileVisitError.pendingRegistration }",
+              "            guard !visits.contains(where: { !saved[$0].note.text.isEmpty && !saved[$0].confirmed }) else {",
+              "                throw MobileVisitError.unsavedVisit",
+              "            }",
+              "            if let index = visits.first(where: { saved[$0].note.text.isEmpty && saved[$0].registrations?.contains { $0.phase == .registered } != true }) {",
+              "                let old = saved[index]",
+              "                let replacement = MobileVisitDossier(id: old.id, context: dossier.context, patientName: dossier.patientName,",
+              "                    acquiredAt: dossier.acquiredAt, expiresAt: dossier.expiresAt, sections: dossier.sections,",
+              "                    omissions: dossier.omissions, person: dossier.person)",
+              "                var note = old.note",
+              "                note.context = dossier.context",
+              "                note.visitDate = nil",
+              "                saved[index] = MobileVisitRecord(dossier: replacement, note: note, preparationLoginDigest: online.loginDigest, lastOpenedAt: now(), registrations: old.registrations)",
+              "                preparedID = old.id",
+              "            } else {",
+              "                let note = MobileVisitNote(id: UUID(), context: dossier.context, text: \"\", revision: 0, updatedAt: now(), patientLabel: dossier.patientName)",
+              "                saved.append(MobileVisitRecord(dossier: dossier, note: note, preparationLoginDigest: online.loginDigest, lastOpenedAt: now()))",
+              "                preparedID = dossier.id",
+              "            }",
+              "            try store.write(saved, key: localKey)",
+              "            if opening == openings {",
+              "                selectedID = preparedID",
+              "                reopenedSubmission = nil",
+              "            }",
+              "            records = saved"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift#L99-L142"
+          }
+        },
+        {
+          "node": "native",
+          "ink": "draft",
+          "title": {
+            "it": "A domicilio",
+            "en": "At home"
+          },
+          "text": {
+            "it": "Puoi scrivere la nota anche senza rete. Per ora rimane sul telefono.",
+            "en": "You can write the note offline. For now, it stays on your phone."
+          },
+          "action": {
+            "it": "Ricollega l’iPhone",
+            "en": "Reconnect iPhone"
+          },
+          "source": {
+            "path": "native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift",
+            "lines": [
+              206,
+              226
+            ],
+            "proof": "record.note.text = text",
+            "fragment": [
+              "    func saveNote(_ text: String, for id: UUID) {",
+              "        guard let original = editableVisit(id), text != original.note.text else { return }",
+              "        do {",
+              "            guard text.count <= 100_000 else { throw MobileVisitError.tooLarge }",
+              "            let instant = now()",
+              "            try updateRecord(id) { record in",
+              "                guard record.note.visitDate != nil || record.note.text.isEmpty else { throw MobileVisitError.missingVisitDate }",
+              "                let keepsDate = record.sent && record.note.visitDate != nil",
+              "                if !keepsDate {",
+              "                    if text.isEmpty { record.note.visitDate = nil }",
+              "                    else if record.note.text.isEmpty {",
+              "                        record.note.visitDate = record.sentDate ?? Date(timeIntervalSince1970: floor(instant.timeIntervalSince1970))",
+              "                    }",
+              "                }",
+              "                record.note.text = text",
+              "                record.note.revision += 1",
+              "                record.note.updatedAt = instant",
+              "            }",
+              "            guard selectedID == id else { return }",
+              "            noteText = text",
+              "            onlineReview = nil"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift#L206-L226"
+          }
+        },
+        {
+          "node": "security",
+          "ink": "draft",
+          "title": {
+            "it": "Al rientro",
+            "en": "Back at the clinic"
+          },
+          "text": {
+            "it": "Riapri la sessione. L’iPhone confronta la copia che hai portato con te con la scheda sul Mac.",
+            "en": "Sign back in. The iPhone compares the copy you took with you against the record on the Mac."
+          },
+          "source": {
+            "path": "native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift",
+            "lines": [
+              271,
+              297
+            ],
+            "proof": "Sul Mac niente è cambiato.",
+            "fragment": [
+              "    func reviewOnline(id: UUID, freshLogin: (MobileVisitContext) async throws -> any MobileVisitOnlineReading) async {",
+              "        guard !isBusy, key != nil, let record = records.first(where: { $0.id == id }) else { return }",
+              "        let ticket = epoch",
+              "        let opening = openings",
+              "        onlineReview = nil",
+              "        reviewID = nil",
+              "        activity = .reviewing",
+              "        defer { if ticket == epoch { activity = nil } }",
+              "        do {",
+              "            let online = try await freshLogin(record.dossier.context)",
+              "            guard ticket == epoch, !Task.isCancelled else { return }",
+              "            guard online.loginDigest != record.preparationLoginDigest else { throw MobileVisitError.denied }",
+              "            let latest = try await online.acquire(patientID: record.dossier.context.patientID, forImport: true)",
+              "            guard ticket == epoch, !Task.isCancelled else { return }",
+              "            guard latest.context == record.dossier.context,",
+              "                  latest.isReadable(at: now(), lastOpenedAt: latest.acquiredAt) else { throw MobileVisitError.invalidContext }",
+              "            guard opening == openings else { return }",
+              "            selectedID = id",
+              "            reopenedSubmission = nil",
+              "            refreshPresentation()",
+              "            onlineReview = latest",
+              "            errorMessage = nil",
+              "            reviewID = id",
+              "            reviewedRevision = record.note.revision",
+              "            noteText = record.note.text",
+              "            statusMessage = latest.changeText(since: record.dossier) ?? \"Sul Mac niente è cambiato.\"",
+              "        } catch { if ticket == epoch { show(error) } }"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift#L271-L297"
+          }
+        },
+        {
+          "node": "native",
+          "ink": "draft",
+          "title": {
+            "it": "La rilettura",
+            "en": "Review"
+          },
+          "text": {
+            "it": "Rileggi l’appunto e prepari una voce per il diario.",
+            "en": "Read the note back and prepare a diary entry."
+          },
+          "stop": {
+            "it": "Se la scheda è cambiata nel frattempo, devi rivederla prima di proseguire.",
+            "en": "If the record changed while you were away, review it before continuing."
+          },
+          "source": {
+            "path": "native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift",
+            "lines": [
+              300,
+              322
+            ],
+            "proof": "throw MobileVisitError.changed",
+            "fragment": [
+              "    func importReviewedNote(confirmed: Bool, freshLogin: (MobileVisitContext) async throws -> any MobileVisitOnlineReading,",
+              "                            insertIntoOrdinaryComposer: (MobileVisitImport) throws -> Void) async {",
+              "        guard confirmed, !isBusy, let reviewed = onlineReview, let reviewID,",
+              "              let record = records.first(where: { $0.id == reviewID }), record.note.revision == reviewedRevision else { return }",
+              "        let ticket = epoch",
+              "        activity = .importing",
+              "        defer { if ticket == epoch { activity = nil } }",
+              "        do {",
+              "            let online = try await freshLogin(record.dossier.context)",
+              "            guard ticket == epoch, !Task.isCancelled else { return }",
+              "            guard online.loginDigest != record.preparationLoginDigest else { throw MobileVisitError.denied }",
+              "            let latest = try await online.acquire(patientID: record.dossier.context.patientID, forImport: true)",
+              "            guard ticket == epoch, !Task.isCancelled else { return }",
+              "            guard latest.context == record.dossier.context else { throw MobileVisitError.invalidContext }",
+              "            guard latest.isReadable(at: now(), lastOpenedAt: latest.acquiredAt), latest.hasSameSources(as: reviewed) else {",
+              "                onlineReview = nil",
+              "                self.reviewID = nil",
+              "                throw MobileVisitError.changed",
+              "            }",
+              "            guard self.reviewID == reviewID, selectedNote?.revision == reviewedRevision else { throw MobileVisitError.changed }",
+              "            let request = try prepareImport(recordID: reviewID)",
+              "            try insertIntoOrdinaryComposer(request)",
+              "            errorMessage = nil"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift#L300-L322"
+          }
+        },
+        {
+          "node": "routes",
+          "ink": "draft",
+          "title": {
+            "it": "L’invio",
+            "en": "Transfer"
+          },
+          "text": {
+            "it": "Il Mac controlla i permessi del telefono per quell’ambulatorio.",
+            "en": "The Mac checks whether this phone can write to the clinic’s records."
+          },
+          "source": {
+            "path": "app/api/v1/network/patients/[id]/entries/route.ts",
+            "lines": [
+              37,
+              49
+            ],
+            "proof": "requireNetworkWriteContext(request, NETWORK_ENTRY_WRITE_CAPABILITY)",
+            "fragment": [
+              "export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {",
+              "    try {",
+              "        const { id } = await params;",
+              "        const resolved = await requireNetworkWriteContext(request, NETWORK_ENTRY_WRITE_CAPABILITY);",
+              "        if (!resolved.ok) return resolved.response;",
+              "",
+              "        const body = entryJsonObject(await readNativeNetworkJson(request));",
+              "        if (!body) return NextResponse.json({ error: 'Richiesta non valida.' }, { status: 400 });",
+              "        const result = await createNetworkScopedEntry(",
+              "            { ...resolved.context, patientId: id },",
+              "            body,",
+              "        );",
+              "        return NextResponse.json(result.value, { status: result.status });"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/v1/network/patients/[id]/entries/route.ts#L37-L49"
+          }
+        },
+        {
+          "node": "database",
+          "ink": "recorded",
+          "title": {
+            "it": "La verifica",
+            "en": "Confirmation"
+          },
+          "text": {
+            "it": "L’iPhone rilegge la voce. Se coincide, compare «Registrazione confermata sul Mac».",
+            "en": "The iPhone reads the entry back. If it matches, the app confirms that the Mac saved it."
+          },
+          "source": {
+            "path": "native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift",
+            "lines": [
+              392,
+              405
+            ],
+            "proof": "Registrazione confermata sul Mac.",
+            "fragment": [
+              "    func confirm(_ binding: MobileVisitImport, entry: HomeBaseEntrySummary) throws {",
+              "        let registration = try registration(for: binding)",
+              "        guard let payload = registration.payload, payload.matches(entry, patientID: binding.context.patientID),",
+              "              registration.acknowledgedVersion == nil || entry.version == registration.acknowledgedVersion else {",
+              "            throw MobileVisitError.changed",
+              "        }",
+              "        try updateRegistration(binding) {",
+              "            $0.phase = .registered",
+              "            $0.acknowledgedVersion = entry.version",
+              "            $0.confirmedAt = now()",
+              "        }",
+              "        statusMessage = records.first(where: { $0.id == binding.recordID })?.confirmed == true",
+              "            ? \"Registrazione confermata sul Mac. L’appunto resta sul dispositivo.\"",
+              "            : \"Ricevuta della versione precedente. Le modifiche successive non sono registrate.\""
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/native/MediFlowMac/Sources/MediFlowAppleShared/MobileVisitModel.swift#L392-L405"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "title": {
+        "it": "Che cosa può vedere la chat?",
+        "en": "What can the chat service see?"
+      },
+      "note": {
+        "it": "Il fornitore riceve quello che scrivi direttamente in chat. MediFlow controlla quali dati della cartella può condividere.",
+        "en": "The provider receives anything you type directly into chat. MediFlow controls which parts of the record it can share."
+      },
+      "nodes": [
+        {
+          "node": "headless",
+          "ink": "proposal",
+          "title": {
+            "it": "La richiesta",
+            "en": "Your request"
+          },
+          "text": {
+            "it": "Cerca il paziente in MediFlow. Quello che scrivi direttamente nella chat arriva al suo fornitore prima di qualsiasi filtro di MediFlow.",
+            "en": "Look up the patient in MediFlow. Anything you type directly into the chat reaches the provider before MediFlow can filter it."
+          },
+          "source": {
+            "path": "packages/mcp/src/desktop-chat-server.ts",
+            "lines": [
+              8,
+              58
+            ],
+            "proof": "arriva al fornitore prima del filtro",
+            "fragment": [
+              "export const privacyBoundary = 'Cerca il paziente in MediFlow. Il testo scritto o dettato in chat arriva al fornitore prima del filtro. Usa solo i fatti confermati dal medico. Un deposito attende sempre la decisione del medico in MediFlow.';",
+              "export const unavailable = 'Operazione non disponibile. Verifica la richiesta nella scheda MediFlow.';",
+              "export type DesktopCall = DesktopCommand | { tool: 'catalog' } | { tool: 'navigate'; args: z.infer<typeof localUiArgumentsSchema> };",
+              "type Call = (command: DesktopCall, signal: AbortSignal) => Promise<unknown>;",
+              "export type DesktopCard = { uri: string; mimeType: string; html: string; meta: Record<string, unknown> };",
+              "",
+              "const receipt = (text: string, state: DesktopStep) => ({ ...desktopWorkflow(state), content: [{ type: 'text' as const, text }] });",
+              "export const desktopFailure = () => ({ isError: true, ...receipt(unavailable, 'unavailable') });",
+              "const projection = z.strictObject({ projection: z.string().max(65536) });",
+              "const navigated = z.strictObject({ status: z.literal(LOCAL_UI_RESULT.status) });",
+              "",
+              "export function createDesktopChatMcpServer(call: Call, authorized: boolean, card?: DesktopCard) {",
+              "    const server = new McpServer({ name: 'mediflow-desktop-chat', version: '1.0.0' }, { instructions: privacyBoundary });",
+              "    const run = async (command: DesktopCall, signal: AbortSignal, read: (value: unknown) => ReturnType<typeof receipt>) => {",
+              "        try { return read(await call(command, signal)); } catch { return desktopFailure(); }",
+              "    };",
+              "    const deposit = (output: z.infer<typeof draftReceipt> | z.infer<typeof proposalReceipt>) => receipt(JSON.stringify(output), output.status);",
+              "    server.registerTool('mediflow_apri', {",
+              "        title: 'Apri MediFlow', description: 'Apri la ricerca o una vista in MediFlow per scegliere il paziente.', inputSchema: localUiArgumentsSchema,",
+              "    }, (args, ctx) => run({ tool: 'navigate', args }, ctx.mcpReq.signal, value => {",
+              "        navigated.parse(value);",
+              "        return receipt(LOCAL_UI_CONTENT, 'navigate');",
+              "    }));",
+              "    if (!authorized) return server;",
+              "    const view = card ? { _meta: { ui: { resourceUri: card.uri } } } : {};",
+              "    if (card) server.registerResource('mediflow-desktop-card', card.uri, { title: 'MediFlow', mimeType: card.mimeType, _meta: card.meta },",
+              "        () => ({ contents: [{ uri: card.uri, mimeType: card.mimeType, text: card.html, _meta: card.meta }] }));",
+              "    server.registerTool('mediflow_richiedi', {",
+              "        title: 'Richiedi i dati della visita',",
+              "        description: 'Scegli una sezione. Per il microfono o un file audio già rivisto in MediFlow usa recorded_visit, senza inviare fatti. Mostra il codice da incollare sotto il testo dopo Prepara per la chat. Per i fatti raccolti qui usa reviewed_visit. Segna telefonate, terzi e digressioni senza includerne il contenuto. Per le altre richieste indica Azioni → Collega questa chat nella scheda.',",
+              "        inputSchema: startArguments, ...view,",
+              "    }, (args, ctx) => run({ tool: 'start', args }, ctx.mcpReq.signal, value => receipt(JSON.stringify(startReceipt.parse(value)), 'awaiting_web_consent')));",
+              "    server.registerTool('mediflow_leggi', {",
+              "        title: 'Leggi i dati autorizzati',",
+              "        description: 'Usa una sola volta il codice di consegna riportato dal medico. Conserva ordine e riferimenti dei fatti. Segnala se la lettura è parziale.',",
+              "        inputSchema: readArguments, ...view,",
+              "    }, (args, ctx) => run({ tool: 'read', args }, ctx.mcpReq.signal, value => {",
+              "        const bytes = projection.parse(value).projection;",
+              "        const data = clinicalProjection.parse(JSON.parse(bytes));",
+              "        if (JSON.stringify(data) !== bytes) throw new Error();",
+              "        return receipt(bytes, data.coverage === 'partial' ? 'partial' : data.facts.length ? 'read' : 'empty');",
+              "    }));",
+              "    server.registerTool('mediflow_bozza_visita', {",
+              "        title: 'Prepara la bozza di visita',",
+              "        description: 'Restituisci i riferimenti in ordine dalla revisione 0. Separa fatti del paziente, telefonate, interruzioni e terzi. Aggiorna con refine. Usa finish per depositare la sola nota in Da decidere.',",
+              "        inputSchema: draftArguments, ...view,",
+              "    }, (args, ctx) => run({ tool: 'draft', args }, ctx.mcpReq.signal, value => deposit(draftReceipt.parse(value))));",
+              "    server.registerTool('mediflow_proponi', {",
+              "        title: 'Deposita la nota con le proposte',",
+              "        description: 'Deposita una volta sola in Da decidere. Includi la nota con i riferimenti in ordine e le proposte di terapia (ATC, dose, unità), controllo (giorni da oggi) o diagnosi (ICD-11). In evidence indica i fatti di supporto o lascialo vuoto per un’ipotesi. Il medico decide ogni voce in MediFlow.',",
+              "        inputSchema: proposalArguments, ...view,"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/packages/mcp/src/desktop-chat-server.ts#L8-L58"
+          }
+        },
+        {
+          "node": "routes",
+          "ink": "proposal",
+          "title": {
+            "it": "I permessi",
+            "en": "Permissions"
+          },
+          "text": {
+            "it": "MediFlow verifica quale applicazione chiede i dati e se è autorizzata a riceverli.",
+            "en": "MediFlow checks which app is asking for data and whether it is allowed to receive it."
+          },
+          "source": {
+            "path": "app/api/agent/v1/desktop-chat/route.ts",
+            "lines": [
+              13,
+              20
+            ],
+            "proof": "allowsClinicalEgress === true",
+            "fragment": [
+              "        const { result, notify } = withAuthenticatedAgentTransaction(database, request, op, principal => {",
+              "            const permitted = () => {",
+              "                try { return withAuthenticatedAgentTransaction(openDbServer(), request, op, p => p.agentRef === principal.agentRef",
+              "                    && p.mandateRef === principal.mandateRef && p.archiveGeneration === principal.archiveGeneration",
+              "                    && p.modelProvider === host.provider && p.allowsClinicalEgress === true); }",
+              "                catch { return false; }",
+              "            };",
+              "            const result = desktopAgentCall(database, principal, host, channel, command, permitted, request.signal);"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/app/api/agent/v1/desktop-chat/route.ts#L13-L20"
+          }
+        },
+        {
+          "node": "security",
+          "ink": "proposal",
+          "title": {
+            "it": "L’anteprima",
+            "en": "Preview"
+          },
+          "text": {
+            "it": "Vedi quali dati verrebbero inviati. Se il tempo scade, la richiesta si chiude.",
+            "en": "Review the data that would be sent. The request closes when the time runs out."
+          },
+          "action": {
+            "it": "Simula la conferma",
+            "en": "Simulate approval"
+          },
+          "source": {
+            "path": "components/desktop-chat-consent.tsx",
+            "lines": [
+              184,
+              192
+            ],
+            "proof": "Tempo per autorizzare",
+            "fragment": [
+              "            <Button {...tooltipProps(\"Verifica destinatario e dati prima dell’invio\", \"Invio\")} variant=\"secondary\" disabled={disabled} onClick={prepare}>Mostra anteprima</Button>",
+              "        </>}",
+              "        {review && <>",
+              "            <ul>{review.shown.facts.map(f => <li key={f.fact}>{describeFact(f.value)} · {describeDay(f.dayOffset)}</li>)}</ul>",
+              "            {review.shown.operation === 'document' ? <p>La chat riceverà solo il riferimento al documento. Testo e immagini restano qui.</p>",
+              "                : review.shown.coverage === 'partial' && <p>La fonte contiene dati ulteriori che la chat non riceverà.</p>}",
+              "            <details><summary>Controlla il contenuto prima dell’invio</summary><pre>{review.preview.json}</pre></details>",
+              "            {step.phase === 'preview' && <p>Tempo per autorizzare · <span role=\"timer\">{step.seconds} s</span>. La scheda resta invariata.</p>}",
+              "            <Button {...tooltipProps(\"Consenti alla chat indicata di leggere solo questi dati\")} disabled={step.phase === 'confirming'} onClick={confirm}>Autorizza questi dati per {DESKTOP_CHANNELS[review.preview.recipient.host].label}</Button>"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/desktop-chat-consent.tsx#L184-L192"
+          }
+        },
+        {
+          "node": "domain",
+          "ink": "proposal",
+          "title": {
+            "it": "La risposta",
+            "en": "The reply"
+          },
+          "text": {
+            "it": "MediFlow confronta la proposta della chat con la fonte.",
+            "en": "MediFlow checks the suggestion against its source."
+          },
+          "stop": {
+            "it": "Se manca un codice fiscale valido o la fonte è cambiata, MediFlow non accetta la proposta.",
+            "en": "MediFlow rejects the suggestion if the Italian tax code is missing or invalid, or the source has changed."
+          },
+          "source": {
+            "path": "lib/desktop-chat/deposit.ts",
+            "lines": [
+              15,
+              24
+            ],
+            "proof": "isValidItalianTaxCode(patient.tax_code)",
+            "fragment": [
+              "export function depositDesktopDraft(db: Database.Database, principal: AgentPrincipal, host: DesktopRecipient, draft: DesktopDraft,",
+              "    source: ReturnType<typeof readDesktopSection>, referenceDay: number, label: CatalogLabel) {",
+              "    if (!db.inTransaction || draft.type !== 'visit_note' || draft.action !== 'finish'",
+              "        || draft.sourceRevision !== source.revision || draft.sourceId !== source.sourceId) throw new Error('deposit_unavailable');",
+              "    const proposals = composeDesktopProposals(draft, source, referenceDay, label);",
+              "    if (!draft.patientFacts.length && !proposals.length) throw new Error('deposit_unavailable');",
+              "    const patient = db.prepare(\"SELECT tax_code FROM patients WHERE id=? AND identifier_type='cf' AND NOT is_archived AND deleted_at IS NULL\")",
+              "        .get(draft.selection.patientId) as { tax_code: string } | undefined;",
+              "    if (!patient || !isValidItalianTaxCode(patient.tax_code)) throw new Error('deposit_unavailable');",
+              "    const facts = new Map(source.segments.flatMap(s => s.kind === 'patient_fact' ? [[s.factId, s] as const] : []));"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/desktop-chat/deposit.ts#L15-L24"
+          }
+        },
+        {
+          "node": "decisions",
+          "ink": "proposal",
+          "title": {
+            "it": "Da decidere",
+            "en": "Pending decisions"
+          },
+          "text": {
+            "it": "La proposta compare in «Da decidere». Puoi confrontarla con la scheda prima di decidere se usarla.",
+            "en": "The suggestion appears under “Pending decisions”. Compare it with the record before deciding whether to use it."
+          },
+          "source": {
+            "path": "components/desktop-chat-consent.tsx",
+            "lines": [
+              27,
+              30
+            ],
+            "proof": "Proposta ricevuta in «Da decidere». La scheda è invariata.",
+            "fragment": [
+              "const messages: Partial<Record<Step['phase'], string>> = { loading: 'Preparo l’anteprima…', confirming: 'Autorizzazione in corso…',",
+              "    closed: 'Richiesta chiusa o scaduta. Richiedi una nuova anteprima.', read_closed: 'Hai già inviato i dati. Leggi la risposta nella chat.',",
+              "    deposited: 'Proposta ricevuta in «Da decidere». La scheda è invariata.' };",
+              ""
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/desktop-chat-consent.tsx#L27-L30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "backup",
+      "title": {
+        "it": "La copia si può ripristinare?",
+        "en": "Can you restore the backup?"
+      },
+      "note": {
+        "it": "Per sapere se puoi recuperare l’archivio serve anche un ripristino di prova.",
+        "en": "A test restore tells you whether you can recover the archive."
+      },
+      "nodes": [
+        {
+          "node": "security",
+          "ink": "recorded",
+          "title": {
+            "it": "L’accesso",
+            "en": "Sign in"
+          },
+          "text": {
+            "it": "Accedi come amministratore con la passphrase completa.",
+            "en": "Sign in as an administrator with the full passphrase."
+          },
+          "source": {
+            "path": "components/recovery-backup-download.ts",
+            "lines": [
+              22,
+              24
+            ],
+            "proof": "unlockCredential === 'passphrase' && role === 'admin'",
+            "fragment": [
+              "export function recoveryBackupAllowed(unlockCredential: UnlockParameters['credential'], role: string | undefined): boolean {",
+              "    return unlockCredential === 'passphrase' && role === 'admin';",
+              "}"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-download.ts#L22-L24"
+          }
+        },
+        {
+          "node": "components",
+          "ink": "recorded",
+          "title": {
+            "it": "La destinazione",
+            "en": "Destination"
+          },
+          "text": {
+            "it": "Scegli dove salvare il file. Se il computer si guasta, una copia tenuta altrove ti permette di recuperare i dati.",
+            "en": "Choose where to save the file. A copy kept elsewhere can help you recover your data if the computer fails."
+          },
+          "source": {
+            "path": "components/recovery-backup-download.ts",
+            "lines": [
+              33,
+              46
+            ],
+            "proof": ".mediflow-recovery",
+            "fragment": [
+              "export async function createRecoveryBackupFile(recoveryBackup: (action: RecoveryBackupAction) => Promise<void>): Promise<string> {",
+              "    const name = `mediflow-recovery-${new Date().toISOString().slice(0, 10)}.mediflow-recovery`;",
+              "    const pick = savePicker();",
+              "    if (!pick) throw new Error(RECOVERY_BACKUP_BROWSER_REQUIREMENT);",
+              "    const file = await pick.call(window, {",
+              "        suggestedName: name, excludeAcceptAllOption: true, types: [{ description: 'Backup MediFlow', accept: { 'application/octet-stream': ['.mediflow-recovery'] } }],",
+              "    });",
+              "    const output = await file.createWritable();",
+              "    try { await recoveryBackup({ kind: 'create', output }); }",
+              "    catch (error) {",
+              "        await output.abort().catch(() => {});",
+              "        throw error;",
+              "    }",
+              "    return file.name;"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-download.ts#L33-L46"
+          }
+        },
+        {
+          "node": "database",
+          "ink": "recorded",
+          "title": {
+            "it": "La copia temporanea",
+            "en": "Temporary copy"
+          },
+          "text": {
+            "it": "MediFlow prepara un file temporaneo che solo l’utente del computer che esegue il programma può leggere.",
+            "en": "MediFlow creates a temporary file that only the user running the program can read."
+          },
+          "stop": {
+            "it": "Se mancano i dati per recuperare la chiave, la procedura si ferma.",
+            "en": "If the information needed to recover the key is missing, the process stops."
+          },
+          "source": {
+            "path": "lib/recovery-backup-server.ts",
+            "lines": [
+              50,
+              72
+            ],
+            "proof": "refuse('recovery_wrapping_missing')",
+            "fragment": [
+              "function prepareRecoverySnapshot(connection: Database.Database, actorId: string) {",
+              "    const root = fs.mkdtempSync(path.join(path.dirname(connection.name), '.recovery-backup-'));",
+              "    const file = path.join(root, 'snapshot.db');",
+              "    const remove = () => fs.rmSync(root, { recursive: true, force: true });",
+              "    try {",
+              "        restrictNewPrivateDirectory(root);",
+              "        copySqliteDatabaseSync(connection.name, file);",
+              "        fs.chmodSync(file, 0o600);",
+              "        const candidate = validateCandidate(file);",
+              "        try {",
+              "            const account = candidate.prepare(`SELECT encrypted_master_key, recovery_wrapped_master_key, recovery_salt,",
+              "                recovery_verifier_hash FROM users WHERE id = ? AND role = 'admin'`).get(actorId) as Record<string, unknown> | undefined;",
+              "            if (!account || typeof account.encrypted_master_key !== 'string' || !account.encrypted_master_key.startsWith('v3:')",
+              "                || !account.recovery_wrapped_master_key || !account.recovery_salt || !account.recovery_verifier_hash) refuse('recovery_wrapping_missing');",
+              "            // openVersionedSqliteDatabase can switch WAL on, but performs no schema writes at this version.",
+              "            candidate.pragma('wal_checkpoint(TRUNCATE)');",
+              "            candidate.pragma('journal_mode = DELETE');",
+              "        } finally { candidate.close(); }",
+              "        return { file, size: fs.statSync(file).size, remove };",
+              "    } catch (error) {",
+              "        remove();",
+              "        throw error;",
+              "    }"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/lib/recovery-backup-server.ts#L50-L72"
+          }
+        },
+        {
+          "node": "backup",
+          "ink": "recorded",
+          "title": {
+            "it": "La cifratura",
+            "en": "Encryption"
+          },
+          "text": {
+            "it": "Il browser cifra la copia un blocco alla volta. Chiude il file quando ha ricevuto tutti i blocchi.",
+            "en": "The browser encrypts the backup one block at a time. It closes the file once it has received every block."
+          },
+          "source": {
+            "path": "components/security-provider.tsx",
+            "lines": [
+              780,
+              799
+            ],
+            "proof": "encryptRecoveryBackupStream(",
+            "fragment": [
+              "        const writer = action.output.getWriter();",
+              "        try {",
+              "            const response = await fetch('/api/system/recovery-backup', { method: 'POST', cache: 'no-store', signal,",
+              "                headers: { 'Content-Type': 'application/json' }, body: '{}' });",
+              "            requireCurrent();",
+              "            if (!response.ok) {",
+              "                const problem = await response.json().catch(() => null);",
+              "                if (response.status === 422 && ['backup_directory_existing', 'backup_directory_filesystem', 'backup_directory_blocked'].includes(problem?.code)",
+              "                    && typeof problem.error === 'string' && problem.error.length <= 500) throw new Error(problem.error);",
+              "                throw new Error(recoveryBackupRefusalMessage(response.status, problem?.code));",
+              "            }",
+              "            if (!response.body) throw new Error(recoveryBackupRefusalMessage(500, null));",
+              "            const size = Number(response.headers.get(RECOVERY_SNAPSHOT_BYTES_HEADER));",
+              "            await encryptRecoveryBackupStream(response.body, size, key, async chunk => {",
+              "                requireCurrent();",
+              "                await writer.write(chunk);",
+              "            });",
+              "            requireCurrent();",
+              "            await writer.close();",
+              "        } finally {"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/security-provider.tsx#L780-L799"
+          }
+        },
+        {
+          "node": "components",
+          "ink": "recorded",
+          "title": {
+            "it": "La verifica",
+            "en": "Verification"
+          },
+          "text": {
+            "it": "Riapri la copia per verificarne la cifratura. MediFlow indica se devi ancora provare il ripristino.",
+            "en": "Reopen the backup to check its encryption. MediFlow tells you if you still need to test a restore."
+          },
+          "source": {
+            "path": "components/recovery-backup-ui.tsx",
+            "lines": [
+              44,
+              54
+            ],
+            "proof": "Non è ancora stato provato un ripristino",
+            "fragment": [
+              "        <h2 id=\"recovery-backup-heading\" className={composition.sectionTitle}>Backup completo di recupero</h2>",
+              "        <p>Copia cifrata dell’intero archivio, compresi account, chiavi protette e storico. Per recuperarla servono il kit corrispondente a questo backup e la sua chiave su carta, conservata separatamente.</p>",
+              "        {!allowed && <p>{RECOVERY_BACKUP_REQUIREMENT}</p>}",
+              "        {allowed && !saveSupported && <p>{RECOVERY_BACKUP_BROWSER_REQUIREMENT}</p>}",
+              "        {warning && <p role=\"alert\">{warning}</p>}",
+              "        <div className={composition.actions}>",
+              "            <button className={primary ? 'ui-btn-primary' : 'mf-btn-secondary'} data-backup-primary={primary || undefined} disabled={!allowed || !saveSupported || busy} onClick={async () => {",
+              "                setBusy(true); setMessage('Creazione in corso…');",
+              "                try {",
+              "                    await createRecoveryBackupFile(recoveryBackup);",
+              "                    setMessage('Backup creato. Seleziona il file per verificarne la cifratura e conserva una copia fuori da questo computer, con il kit corrispondente. Non è ancora stato provato un ripristino.');"
+            ],
+            "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/components/recovery-backup-ui.tsx#L44-L54"
+          }
+        }
+      ]
+    }
+  ],
+  "guide": [
+    {
+      "path": "README.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/README.md"
+    },
+    {
+      "path": "docs/start-here.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/start-here.md"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/ARCHITECTURE.md"
+    },
+    {
+      "path": "docs/repository-topology.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/repository-topology.md"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/CONTRIBUTING.md"
+    },
+    {
+      "path": "docs/MANUALE.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/MANUALE.md"
+    },
+    {
+      "path": "docs/native-setup.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/native-setup.md"
+    },
+    {
+      "path": "docs/native-testing.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/native-testing.md"
+    },
+    {
+      "path": "docs/known-limitations.md",
+      "url": "https://github.com/Wulfgardr/mediflow/blob/65d0dd070a702a595f80a21235378882b40d2cf0/docs/known-limitations.md"
+    }
+  ]
+}
