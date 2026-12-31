@@ -62,8 +62,10 @@ await batch(paths, async (path) => {
   );
   assert.match(r.h.get('strict-transport-security') ?? '', /max-age=\d+/);
   assert.equal(
-    (r.h.get('x-robots-tag') || '').includes('noindex'),
-    preview,
+    (r.h.get('x-robots-tag') || '')
+      .split(',')
+      .filter((token) => token.trim() === 'noindex').length,
+    preview ? 1 : 0,
     'Indicizzazione ' + path,
   );
   const data = validate(r.buf.toString(), path, approved.body[path]);

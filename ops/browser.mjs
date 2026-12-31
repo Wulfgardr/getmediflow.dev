@@ -12,7 +12,8 @@ assert.ok(
       base,
     ),
 );
-const folder = process.argv[3];
+const folder = process.argv.slice(3).find((arg) => !arg.startsWith('--'));
+const direct = process.argv.includes('--direct');
 if (folder) mkdirSync(folder, { recursive: true });
 const server = process.argv[2]
   ? null
@@ -34,6 +35,7 @@ try {
     channel: 'chrome',
     headless: true,
     chromiumSandbox: true,
+    args: direct ? ['--no-proxy-server'] : [],
   });
   const errors = [];
   for (const [width, lang, colorScheme] of [

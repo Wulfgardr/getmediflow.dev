@@ -12,7 +12,6 @@ import {
   recordWiring,
   surfaceTokens,
 } from './materials.mjs';
-import { homedir } from 'node:os';
 import {
   approvedDisclosure,
   approvedDisclosureEn,
@@ -487,10 +486,10 @@ try {
     errors.push(
       'app/simulation-tokens.css differs from app/simulation-materials.json: run scripts/materials.mjs --write',
     );
-  const concept =
-    process.argv.find((value) => value.startsWith('--concept='))?.slice(10) ??
-    join(homedir(), 'Antigravity', materials.source);
-  if (existsSync(concept)) {
+  const concept = process.argv
+    .find((value) => value.startsWith('--concept='))
+    ?.slice(10);
+  if (concept) {
     const html = readFileSync(concept, 'utf8');
     if (createHash('sha256').update(html).digest('hex') !== materials.sha256)
       errors.push(
@@ -504,7 +503,7 @@ try {
     );
   } else
     materialNotes.push(
-      `v2 concept not found at ${concept}: tokens checked only against the product`,
+      'No optional --concept supplied. Tokens checked against the product.',
     );
   const [capture] = JSON.parse(
     readFileSync(join(root, 'visita/provenance.json'), 'utf8'),

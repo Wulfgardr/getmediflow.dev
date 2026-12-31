@@ -34,7 +34,9 @@ La build usa le fonti e la mappa presenti nel repository. Lasciare `MEDIFLOW_SOU
 
 [ops/approved.json](ops/approved.json) conserva le impronte SHA-256 del pacchetto di partenza, dei testi e delle risorse. Per una nuova edizione si controllano le modifiche sullo schermo e si aggiornano solo le impronte dei contenuti rivisti. I test verificano anche che un collegamento interrotto, una lingua mancante o un file estraneo blocchino la pubblicazione.
 
-GitHub Actions ricostruisce il sito due volte a ogni modifica di `main` e per ogni pull request, poi confronta tutte le impronte. La configurazione Vite usa l’identificativo della build anche per la compatibilità dei componenti React. Con la versione di Vinext indicata nel file di blocco questo evita un identificativo casuale nel JavaScript. Verifica le pagine, il pacchetto e i percorsi in Chrome. Il test di accessibilità automatizzato con axe copre una parte dei criteri WCAG. Il flusso manuale [Sito MediFlow](https://github.com/Wulfgardr/getmediflow.dev/actions/workflows/site.yml) aggiunge una prova HTTP dalla rete di GitHub su `preview` o `live`. Il workflow ha accesso in sola lettura al codice e non riceve credenziali Cloudflare.
+GitHub Actions ricostruisce il sito due volte a ogni modifica di `main` e per ogni pull request, poi confronta tutte le impronte. La configurazione Vite usa l’identificativo della build anche per la compatibilità dei componenti React. Con la versione di Vinext indicata nel file di blocco questo evita un identificativo casuale nel JavaScript. Verifica le pagine, il pacchetto e i percorsi in Chrome. Il test di accessibilità automatizzato con axe copre una parte dei criteri WCAG. Se un proxy locale riscrive le pagine, si può aggiungere `--direct` dopo l’URL del test Chrome per controllare la risposta originale. L’opzione vale solo per quel processo.
+
+Il flusso manuale [Sito MediFlow](https://github.com/Wulfgardr/getmediflow.dev/actions/workflows/site.yml) aggiunge le prove HTTP e Chrome dalla rete di GitHub su `preview` o `live`. Il workflow ha accesso in sola lettura al codice e non riceve credenziali Cloudflare.
 
 ## Pubblicare una revisione
 

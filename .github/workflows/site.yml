@@ -49,9 +49,14 @@ jobs:
         run: node_modules/.bin/wrangler deploy --config ops/wrangler.jsonc --dry-run
       - name: Verifica dell'anteprima da GitHub
         if: inputs.target == 'preview'
-        run: npm run verify -- https://getmediflow-dev.leopg.workers.dev | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          npm run verify -- https://getmediflow-dev.leopg.workers.dev | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run test:browser -- https://getmediflow-dev.leopg.workers.dev | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Verifica del sito pubblico da GitHub
         if: inputs.target == 'live'
-        run: npm run verify -- https://getmediflow.dev | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          npm run verify -- https://getmediflow.dev | tee -a "$GITHUB_STEP_SUMMARY"
+          npm run test:browser -- https://getmediflow.dev | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Chrome su desktop e telefono
+        if: github.event_name != 'workflow_dispatch'
         run: npm run test:browser
