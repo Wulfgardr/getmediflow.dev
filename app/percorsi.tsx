@@ -254,7 +254,7 @@ export function Aree({ data, locale }: { data: AtlasData; locale: Locale }) {
             hidden={!elenco.includes(n)}
             name="argomento"
           >
-            <summary>
+            <summary id={n.id === 'documents' ? '_R_qdi_-panel' : undefined}>
               <h3>{n.title[locale]}</h3>
               <span>{n.summary[locale]}</span>
               <span>{stati[n.state as keyof typeof stati][locale]}</span>

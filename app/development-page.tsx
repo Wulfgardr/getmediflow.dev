@@ -299,7 +299,7 @@ export default function DevelopmentPage({ locale }: { locale: Locale }) {
         <UsageChart locale={locale} source={source} />
       </section>
       <section className="development-map" id="mappa">
-        <h2>{it ? 'Mappa del codice' : 'Code map'}</h2>
+        <h2 id="_R_3idi_-panel">{it ? 'Mappa del codice' : 'Code map'}</h2>
         <p className="section-intro">
           {it
             ? 'Cinque gesti seguiti passo per passo, con la riga di codice di ciascuno, e quindici aree con il loro stato.'

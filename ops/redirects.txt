@@ -1,3 +1,7 @@
+/index.html / 308
+/en/ /en 308
+/en/simulation/ /en/simulation 308
+/prototipo/ /prototipo 308
 /come-e-fatto /come-fatto 301
 /come-e-fatto/ /come-fatto 301
 /come-e-fatto.html /come-fatto 301

@@ -3,7 +3,7 @@ import { Monitor, Moon, Sun } from 'lucide-react';
 import { Marchio } from './riga/marchio';
 import { copy, type Locale } from './mediflow-copy';
 
-const routes = {
+export const routes = {
   home: { it: '/', en: '/en' },
   project: { it: '/progetto', en: '/en/project' },
   record: { it: '/scheda', en: '/en/record' },

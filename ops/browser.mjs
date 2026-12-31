@@ -146,7 +146,30 @@ try {
     await p.locator('dialog[open] img').waitFor();
     await p.keyboard.press('Escape');
     assert.ok(await show.evaluate((t) => t === document.activeElement));
-    await nav(it ? '/mappa' : '/en/map');
+    const mapPath = it ? '/mappa' : '/en/map';
+    if (width === 390 || width === 1440) {
+      for (const link of [
+        mapPath + '?_test=1#_R_qdi_-panel',
+        (it ? '/come-fatto' : '/en/how-its-made') + '?_test=1#_R_3idi_-panel',
+      ]) {
+        await p.goto(base + link, { waitUntil: 'commit' });
+        await p.waitForURL(base + mapPath + '?_test=1#area-documents', {
+          waitUntil: 'domcontentloaded',
+        });
+        await p.locator('#area-documents[open]').waitFor();
+        await p.waitForFunction(() => {
+          const box = document
+            .getElementById('area-documents')
+            .getBoundingClientRect();
+          return box.top >= -12 && box.top < innerHeight;
+        });
+      }
+      console.log(
+        'Dettaglio documenti raggiunto anche dai due vecchi URL',
+        lang,
+      );
+    }
+    await nav(mapPath);
     await audit('mappa');
     const last = p.locator('.gesti a').last();
     await last.press('Enter');

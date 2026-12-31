@@ -47,6 +47,16 @@ for (const path of [...paths, '/404', '/en/404']) {
 }
 for (const home of ['/', '/en'])
   for (const id of aliases) assert.ok(docs[home].ids.has(id), home + '#' + id);
+for (const route of ['/mappa', '/en/map'])
+  assert.ok(
+    docs[route].ids.has('_R_qdi_-panel'),
+    route + ' collegamento storico ai documenti',
+  );
+for (const route of ['/come-fatto', '/en/how-its-made'])
+  assert.ok(
+    docs[route].ids.has('_R_3idi_-panel'),
+    route + ' collegamento storico alla mappa',
+  );
 assert.equal(new Set(paths.map((p) => docs[p].title)).size, paths.length);
 for (const [file, source] of [
   ['_headers', 'headers.txt'],

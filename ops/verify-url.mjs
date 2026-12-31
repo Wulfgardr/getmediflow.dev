@@ -139,8 +139,18 @@ for (const [p, d] of [
     ]),
 ]) {
   const v = await get(p + '?prova=1');
+  const allowed = [
+    '/index.html',
+    '/en/',
+    '/en/simulation/',
+    '/prototipo/',
+  ].includes(p)
+    ? [308]
+    : p.startsWith('/come-e-fatto')
+      ? [301]
+      : [301, 307, 308];
   assert.ok(
-    [301, 302, 307, 308].includes(v.status),
+    allowed.includes(v.status),
     'Reindirizzamento ' + p + ' ' + v.status,
   );
   assert.equal(
