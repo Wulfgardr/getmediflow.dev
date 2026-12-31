@@ -46,7 +46,9 @@ jobs:
           sha256sum "$RUNNER_TEMP/second.sha256"
       - run: npm run test:release
       - name: Pacchetto statico
-        run: node_modules/.bin/wrangler deploy --config ops/wrangler.jsonc --dry-run
+        run: |
+          node_modules/.bin/wrangler deploy --config ops/wrangler.jsonc --dry-run
+          node_modules/.bin/wrangler deploy --config ops/wrangler-http.jsonc --dry-run
       - name: Verifica dell'anteprima da GitHub
         if: inputs.target == 'preview'
         run: |

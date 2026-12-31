@@ -5,6 +5,11 @@ import { hash, inspect, validate } from './html.mjs';
 import { origin, paths, aliases, fileFor, sitemap, robots } from './pages.mjs';
 import approved from './approved.json' with { type: 'json' };
 
+assert.deepEqual(readdirSync('ops/http'), ['_redirects']);
+assert.equal(
+  readFileSync('ops/http/_redirects', 'utf8'),
+  '/* ' + origin + '/:splat 301\n',
+);
 const dir = resolve(process.argv[2] || 'release');
 const read = (f) => readFileSync(join(dir, f));
 const text = (f) => read(f).toString();

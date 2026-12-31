@@ -6,10 +6,15 @@ import { hash, validate, inspect } from './html.mjs';
 
 const base = new URL(process.argv[2]).origin;
 const local = 'http://127.0.0.1:8789';
+const redirectOnly =
+  base === 'http://127.0.0.1:8791' ||
+  /^https:\/\/(?:[a-z0-9-]+-)?getmediflow-http\.leopg\.workers\.dev$/.test(
+    base,
+  );
 const preview =
   /^https:\/\/(?:[a-z0-9-]+-)?getmediflow-dev\.leopg\.workers\.dev$/.test(base);
 assert.ok(
-  [origin, local].includes(base) || preview,
+  [origin, local].includes(base) || preview || redirectOnly,
   'Verifica limitata al dominio previsto',
 );
 const exact = process.argv.includes('--exact');
@@ -50,6 +55,33 @@ function same(v, file) {
       hash(readFileSync('release/' + file)),
       'Byte diversi ' + file,
     );
+}
+if (base === origin || redirectOnly) {
+  const http = redirectOnly ? base : 'http://getmediflow.dev';
+  const links = [
+    '/',
+    '/en',
+    '/en/',
+    '/en/project/?a=1&b=2',
+    '/mappa?prova=1',
+    '/scheda/telefonata-390.png',
+    '/come-e-fatto?lang=it',
+    '/en/404',
+    '/sitemap.xml',
+    '/a%20b?c=a%20b',
+    '/robots.txt',
+    '/en/record',
+  ];
+  await batch(links, async (path) => {
+    const v = await get(path, http);
+    assert.equal(v.status, 301, http + path);
+    assert.equal(v.h.get('location'), origin + path, path);
+  });
+  console.log(
+    links.length,
+    'reindirizzamenti 301 verso HTTPS con percorsi e parametri invariati',
+  );
+  if (redirectOnly) process.exit(0);
 }
 await batch(paths, async (path) => {
   const r = await get(path);
@@ -116,11 +148,6 @@ for (const [p, d] of [
     base + d + '?prova=1',
     p,
   );
-}
-if (base === origin) {
-  const v = await get('/mappa?prova=1', 'http://getmediflow.dev');
-  assert.ok([301, 308].includes(v.status));
-  assert.equal(v.h.get('location'), origin + '/mappa?prova=1');
 }
 const siteMap = await get('/sitemap.xml'),
   robot = await get('/robots.txt');

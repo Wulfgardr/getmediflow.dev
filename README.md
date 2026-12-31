@@ -40,7 +40,7 @@ Il flusso manuale [Sito MediFlow](https://github.com/Wulfgardr/getmediflow.dev/a
 
 ## Pubblicare una revisione
 
-Il servizio Cloudflare Workers Static Assets si chiama `getmediflow-dev`. La rotta HTTP `getmediflow.dev/*` è gestita separatamente nella zona del dominio. Il file [ops/wrangler.jsonc](ops/wrangler.jsonc) contiene solo la configurazione del servizio. L’[indirizzo workers.dev](https://getmediflow-dev.leopg.workers.dev/) segue la versione attiva ed è escluso dall’indicizzazione. Per provare una modifica prima di attivarla si usa l’URL della singola versione.
+Cloudflare Workers Static Assets serve il sito su `https://getmediflow.dev/*` con [getmediflow-dev](ops/wrangler.jsonc). La zona ha anche una rotta per `http://getmediflow.dev/*`, dedicata al passaggio a HTTPS. Le due rotte si configurano nella zona del dominio e rimangono invariate durante l’aggiornamento dei contenuti. L’[indirizzo workers.dev](https://getmediflow-dev.leopg.workers.dev/) segue la versione attiva ed è escluso dall’indicizzazione. Per provare una modifica prima di attivarla si usa l’URL della singola versione.
 
 Partire dal commit che ha superato i controlli, con Git pulito e una sessione Wrangler autorizzata sul servizio. Compilare e verificare come sopra. Annotare la versione attiva prima di caricare la candidata.
 
@@ -62,6 +62,19 @@ npm run test:browser -- https://getmediflow.dev
 
 Controllare dal workflow anche `live`. Verificare che la scelta di «Telefonata» apra la scheda corrispondente e che il cambio di lingua e i collegamenti alla mappa funzionino su telefono e desktop.
 
+## Reindirizzamento da HTTP
+
+[getmediflow-http](ops/wrangler-http.jsonc) contiene [una sola regola](ops/http/_redirects) che restituisce 301 verso HTTPS, preservando percorsi e parametri. Non contiene pagine. Si aggiorna solo se cambia quella regola. Su una zona già gestita da Cloudflare con DNS web in proxy, abbinare a ciascun servizio la rotta con lo schema esplicito. Una rotta senza schema intercetterebbe entrambi i protocolli.
+
+Per verificare il reindirizzamento in locale avviare il primo comando, poi eseguire il secondo da un altro terminale.
+
+```sh
+node_modules/.bin/wrangler dev --config ops/wrangler-http.jsonc --local --ip 127.0.0.1 --port 8791
+npm run verify -- http://127.0.0.1:8791
+```
+
+Per ricreare ciascun servizio vuoto usare `node_modules/.bin/wrangler deploy --config ops/wrangler.jsonc` per il sito e `node_modules/.bin/wrangler deploy --config ops/wrangler-http.jsonc` per il reindirizzamento. Provare gli URL delle versioni prima di collegare le rotte. Per le revisioni successive del solo reindirizzamento usare i comandi Wrangler `versions upload` e `versions deploy` con `--config ops/wrangler-http.jsonc`. Controllare HTTP con `npm run verify -- https://getmediflow.dev`.
+
 ## Recupero
 
 Per tornare alla versione precedente del servizio usare il suo ID, ricontrollare il dominio pubblico e ripetere la verifica dal commit ripristinato.
@@ -71,4 +84,4 @@ npm run rollback -- "$ID_PRECEDENTE" --message "Ripristino della versione verifi
 node_modules/.bin/wrangler deployments list --config ops/wrangler.jsonc
 ```
 
-Per annullare il primo passaggio al servizio, finché l’origine precedente risponde ancora, in Cloudflare aprire la zona `getmediflow.dev`, verificare il nome del servizio e rimuovere soltanto la rotta `getmediflow.dev/*` collegata a `getmediflow-dev`. Controllare la risposta HTTPS dell’origine nelle due lingue. I record DNS e di posta rimangono invariati. Per riattivare il sito verificato si associa di nuovo la stessa rotta al servizio.
+Per annullare il primo passaggio al servizio, finché l’origine precedente risponde ancora, in Cloudflare aprire la zona `getmediflow.dev`, verificare il nome del servizio e rimuovere soltanto la rotta `https://getmediflow.dev/*` collegata a `getmediflow-dev`. Controllare la risposta HTTPS dell’origine nelle due lingue. I record DNS e di posta rimangono invariati. Per riattivare il sito verificato si associa di nuovo la stessa rotta al servizio. Se si vuole ripristinare anche il precedente 301, verificare prima che sia disponibile e rimuovere solo la rotta `http://getmediflow.dev/*` di `getmediflow-http`.
